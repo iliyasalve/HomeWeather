@@ -3,22 +3,50 @@ import { SERVICE, CHAR, cmdGetConfig, cmdGetMac, cmdGetMemo, cmdGetLive, cmdSetT
 
 const RECORD_MS = 30 * 60e3;
 const IDLE_MS = 20e3; // no notification this long → give up, keep what we have
+const SETTLE_MS = 1500; // GraphMemo waits this long after subscribing; macOS drops replies sent sooner
+
+/** Optional raw-packet logger for debugging: set to (hex: string) => void. */
+export let debug = null;
+export const setDebug = (fn) => { debug = fn; };
+const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, '0')).join(' ');
 
 /** Connect, subscribe, and expose a "wait for next matching notification" helper. */
+/** Run a GATT step: log its duration, and on failure say which step failed (DOMException.message is read-only). */
+async function step(name, fn) {
+  const t0 = performance.now();
+  try {
+    const r = await fn();
+    debug?.(`→ ${name}: ${Math.round(performance.now() - t0)} мс`);
+    return r;
+  } catch (e) {
+    throw new Error(`[${name}] ${e.name}: ${e.message}`, { cause: e });
+  }
+}
+
 async function open(device) {
-  const server = await device.gatt.connect();
-  const ch = await (await server.getPrimaryService(SERVICE)).getCharacteristic(CHAR);
+  const server = await step('connect', () => device.gatt.connect());
+  const svc = await step('service 0x1F10', () => server.getPrimaryService(SERVICE));
+  const ch = await step('characteristic 0x1F1F', () => svc.getCharacteristic(CHAR));
   const queue = [];
   let waiter = null;
   ch.addEventListener('characteristicvaluechanged', (e) => {
     const v = e.target.value;
-    queue.push(parseNotification(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)));
+    const bytes = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
+    debug?.(hex(bytes));
+    queue.push(parseNotification(bytes));
     waiter?.();
   });
-  await ch.startNotifications();
+  await step('notifications', () => ch.startNotifications());
+  await step('пауза после подписки', () => new Promise((r) => setTimeout(r, SETTLE_MS)));
 
   /** Next notification whose type is in `types`, or null after `ms` of silence. */
   async function next(types, ms = IDLE_MS) {
+    const t0 = performance.now();
+    const r = await nextRaw(types, ms);
+    if (!types.includes('record')) debug?.(`→ ждал ${types.join('/')}: ${Math.round(performance.now() - t0)} мс${r ? '' : ' (таймаут)'}`);
+    return r;
+  }
+  async function nextRaw(types, ms) {
     for (;;) {
       const i = queue.findIndex((m) => types.includes(m.type));
       if (i >= 0) return queue.splice(i, 1)[0];
@@ -30,11 +58,18 @@ async function open(device) {
       if (!got) return null;
     }
   }
-  const send = (bytes) => ch.writeValueWithResponse(bytes);
+  // pvvx may expose only write-without-response on 0x1F1F; use what the characteristic offers
+  const p = ch.properties;
+  const send = (bytes) => step(`write ${bytes[0].toString(16)} (props w=${p.write} wnr=${p.writeWithoutResponse})`,
+    () => (p.write ? ch.writeValueWithResponse(bytes) : ch.writeValueWithoutResponse(bytes)));
   const close = () => { if (device.gatt.connected) device.gatt.disconnect(); };
   // Identify by MAC: the name Chrome shows may be a stale cache (e.g. LYWSD03MMC from stock firmware).
-  await send(cmdGetConfig());
-  if (!(await next(['config'], 5e3))) { close(); throw new Error('Это не термометр с прошивкой pvvx'); }
+  let cfg = null;
+  for (let attempt = 0; attempt < 2 && !cfg; attempt++) {
+    await send(cmdGetConfig());
+    cfg = await next(['config'], 5e3);
+  }
+  if (!cfg) { close(); throw new Error('Нет ответа на запрос настроек (55): прошивка не pvvx или термометр занят другим приложением'); }
   await send(cmdGetMac());
   const m = await next(['mac'], 5e3);
   if (!m) { close(); throw new Error('Термометр не сообщил MAC'); }
