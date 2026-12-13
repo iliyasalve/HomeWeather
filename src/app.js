@@ -298,6 +298,7 @@ async function start() {
     return render();
   }
   $('sync').hidden = false;
+  $('setup').hidden = false;
   const s = await st.restoreFolder().catch(() => 'none');
   if (s === 'ok') return loadFolder();
   if (s === 'need-permission') {

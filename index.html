@@ -18,6 +18,7 @@
     </div>
     <div class="actions">
       <!-- Chrome on a computer: Bluetooth + folder. Elsewhere: open the CSV files. -->
+      <a class="pill quiet" id="setup" href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener" hidden title="Страница pvvx: интервал рекламы, единицы, прошивка">Настроить термометр</a>
       <button class="pill quiet" id="folder" type="button" hidden title="Где лежат history.csv и devices.csv. Нажмите, чтобы выбрать другую папку"></button>
       <button class="pill" id="sync" type="button" hidden>Синхронизировать</button>
       <label class="pill" id="open" hidden>Открыть файлы<input type="file" id="files" accept=".csv,text/csv" multiple hidden></label>
@@ -36,7 +37,7 @@
     <div class="detail-head">
       <button class="back" id="back" type="button">‹ Дом</button>
       <h2 id="d-name"></h2>
-      <a class="setup" href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener" title="Интервал рекламы, единицы, прошивка — страница pvvx">Настроить термометр</a>
+      <span></span>
     </div>
     <div class="seg" role="tablist" id="metric" aria-label="Показатель">
       <button role="tab" data-m="tempC" aria-selected="true">Температура</button>
