@@ -82,8 +82,16 @@
     <button type="button" data-v="light" data-i18n="light"></button>
     <button type="button" data-v="dark" data-i18n="dark"></button>
   </div>
-  <button class="row" id="folder" type="button" hidden data-i18n-title="folderTitle"></button>
-  <a class="row" id="setup" href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener" hidden data-i18n="setup" data-i18n-title="setupTitle"></a>
+  <div class="group">
+    <button class="row" id="folder" type="button" hidden data-i18n-title="folderTitle">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h3.6l1.8 2h6.6a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5z" fill="currentColor"/></svg>
+      <span data-i18n="folderLabel"></span><span class="val" id="folder-name"></span><span class="chev" aria-hidden="true">›</span>
+    </button>
+    <a class="row" id="setup" href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener" hidden data-i18n-title="setupTitle">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3.5a2 2 0 0 1 4 0v7.3a4 4 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="14" r="1.8" fill="currentColor"/></svg>
+      <span data-i18n="setup"></span><span class="chev" aria-hidden="true">↗</span>
+    </a>
+  </div>
 </div>
 
 <script type="module" src="src/app.js"></script>

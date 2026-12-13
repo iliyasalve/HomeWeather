@@ -33,13 +33,22 @@ a.pill { text-decoration: none; }
 .pill.icon { padding: 9px 11px; line-height: 0; }
 .pill.icon svg { width: 18px; height: 18px; }
 /* Settings popover; app.js places it under its button */
-.prefs { position: fixed; inset: auto; margin: 0; border: 0; border-radius: 18px; padding: 14px 16px 16px;
-  width: min(300px, calc(100vw - 16px)); background: var(--card); color: var(--text); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
-.prefs p { margin: 12px 0 -6px; font-size: 13px; color: var(--text-2); }
+.prefs { position: fixed; inset: auto; margin: 0; border-radius: 16px; padding: 14px;
+  width: min(300px, calc(100vw - 16px)); color: var(--text);
+  background: color-mix(in srgb, var(--card) 78%, transparent); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
+  border: 0.5px solid color-mix(in srgb, var(--text) 14%, transparent); box-shadow: 0 12px 48px rgba(0,0,0,.3); }
+.prefs p { margin: 14px 2px -8px; font-size: 13px; font-weight: 500; color: var(--text-2); }
 .prefs p:first-child { margin-top: 0; }
-.prefs .row { display: block; width: 100%; text-align: left; margin-top: 14px; padding: 12px 0 0; border-top: 1px solid var(--sep);
-  color: var(--hum); font-size: 15px; text-decoration: none; }
-.prefs .row + .row { margin-top: 12px; }
+.prefs .group { margin-top: 14px; background: var(--fill); border-radius: 10px; overflow: hidden; }
+.prefs .group:not(:has(.row:not([hidden]))) { display: none; }
+.prefs .row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; text-align: left;
+  color: var(--text); font-size: 15px; text-decoration: none; }
+.prefs .row:hover { background: var(--fill); }
+.prefs .row:not([hidden]) ~ .row { border-top: 0.5px solid var(--sep); }
+.prefs .row svg { width: 18px; height: 18px; flex: none; color: var(--hum); }
+.prefs .val { margin-left: auto; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40%; }
+.prefs .chev { color: var(--text-2); font-size: 15px; }
+.prefs a.row .chev { margin-left: auto; }
 .rooms .room:focus-visible { outline-offset: -3px; }
 
 /* Room cards */

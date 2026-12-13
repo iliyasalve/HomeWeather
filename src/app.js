@@ -73,7 +73,7 @@ function setData(historyText, devicesText) {
 }
 async function loadFolder() {
   $('folder').hidden = false;
-  $('folder').textContent = t('folder', { name: st.folderName() });
+  $('folder-name').textContent = st.folderName();
   setData(await st.readFile('history.csv'), await st.readFile('devices.csv'));
 }
 async function chooseFolder() {
