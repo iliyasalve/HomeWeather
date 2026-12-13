@@ -121,8 +121,10 @@ button:focus-visible, [role='tab']:focus-visible { outline: 3px solid var(--focu
     linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px);
   background-size: 20px 20px;
 }
-.room-filter { margin: 14px 0 0; display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px; }
-.room-filter label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.room-filter { margin: 14px 0 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; font-size: 14px; border-width: 1.5px; }
+.chip[aria-pressed='false'] { opacity: 0.45; text-decoration: line-through; border-style: dashed; }
+.hint { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }
 
 .empty { margin: 40px 0; max-width: 60ch; color: var(--ink-soft); }
 
