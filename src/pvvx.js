@@ -15,6 +15,12 @@ export function cmdGetMemo(count) {
   return Uint8Array.of(0x35, n & 0xff, n >> 8, 0, 0);
 }
 
+/** Ask for the device MAC (reply type 'mac'). */
+export const cmdGetMac = () => Uint8Array.of(0x10);
+
+/** Stable id independent of the name the browser cached: ATC_ + last 3 MAC bytes (pvvx default name). */
+export const deviceIdFromMac = (mac) => 'ATC_' + mac.split(':').slice(3).join('');
+
 /** Ask the device to notify the next `count` live measurements. */
 export const cmdGetLive = (count) => Uint8Array.of(0x33, Math.min(Math.max(count, 1), 0xff));
 
@@ -49,6 +55,10 @@ export function parseNotification(bytes) {
       humidity: v.getUint16(5, true) / 100,
       batteryMv: v.getUint16(1, true),
     };
+  }
+  if (id === 0x10 && bytes.length >= 8 && bytes[1] >= 6) {
+    const mac = [...bytes.slice(2, 8)].reverse().map((x) => x.toString(16).toUpperCase().padStart(2, '0')).join(':');
+    return { type: 'mac', mac };
   }
   if (id === 0x55 && bytes.length >= 12) return { type: 'config' };
   if (id === 0x23 && bytes.length >= 5) return { type: 'time', localEpoch: v.getUint32(1, true) };

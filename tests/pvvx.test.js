@@ -66,3 +66,11 @@ test('set time sends local epoch', () => {
   assert.equal(b[0], 0x23);
   assert.equal(new DataView(b.buffer).getUint32(1, true), Date.UTC(2026, 11, 12, 19, 15) / 1000);
 });
+
+test('get MAC command and reply → stable device id', () => {
+  assert.deepEqual([...p.cmdGetMac()], [0x10]);
+  // 10 | len 8 | mac LE BD B0 A2 38 C1 A4 | 2 random bytes
+  const m = p.parseNotification(Uint8Array.from([0x10, 8, 0xBD, 0xB0, 0xA2, 0x38, 0xC1, 0xA4, 0x12, 0x34]));
+  assert.deepEqual(m, { type: 'mac', mac: 'A4:C1:38:A2:B0:BD' });
+  assert.equal(p.deviceIdFromMac(m.mac), 'ATC_A2B0BD');
+});
