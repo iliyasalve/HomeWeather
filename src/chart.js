@@ -48,42 +48,53 @@ export function createDetailChart(el, onZoom) {
   });
   el.addEventListener('pointercancel', () => { x0 = null; band.style.display = 'none'; });
 
+  // Health-style swap: old chart fades out, new one fades in. Clicks during the fade keep only the latest data.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let next = null, busy = false, drawn = false;
+  async function swap() {
+    busy = true;
+    if (drawn && !still.matches) await el.animate({ opacity: [1, 0] }, { duration: 120, easing: 'ease-in' }).finished;
+    draw(...next); next = null; drawn = true; busy = false;
+    if (!still.matches) el.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out' });
+  }
+
   return {
     reset() { chart.dispatchAction({ type: 'dataZoom', start: 0, end: 100 }); onZoom(false); },
     /**
      * @param {{label: string, color: string, data: [number, number|null][]}[]} lines
      * @param {{unit: string, decimals: number, area: boolean}} opt  area: gradient fill (single room)
      */
-    render(lines, { unit, decimals, area }) {
-      const axis = { color: css('--text-2'), fontSize: 12 };
-      const empty = lines.every((l) => !l.data.some((p) => p[1] !== null));
-      chart.setOption({
-        animationDuration: 300,
-        animationDurationUpdate: 0, // morphing between periods with different point counts looks chaotic
-        grid: { left: 40, right: 8, top: 12, bottom: 24 },
-        dataZoom: [{ type: 'inside', xAxisIndex: [0], filterMode: 'none', zoomOnMouseWheel: false, moveOnMouseWheel: false, moveOnMouseMove: false }],
-        title: { show: empty, text: 'Нет данных за этот период', left: 'center', top: 'middle', textStyle: { color: css('--text-2'), fontSize: 14, fontWeight: 500 } },
-        tooltip: {
-          trigger: 'axis', backgroundColor: css('--card'), borderWidth: 0,
-          extraCssText: 'border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.15)', textStyle: { color: css('--text') },
-          formatter: (ps) => {
-            const t = new Date(ps[0].value[0]).toLocaleString('ru', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-            return esc(t) + ps.map((p) => `<br>${p.marker}${esc(p.seriesName)} <b>${p.value[1] == null ? '—' : fmt(p.value[1], decimals) + unit}</b>`).join('');
-          },
-          axisPointer: { lineStyle: { color: css('--text-2'), type: 'solid' } },
-        },
-        xAxis: { type: 'time', axisLine: { show: false }, axisTick: { show: false }, splitLine: { show: false },
-          axisLabel: { ...axis, hideOverlap: true } },
-        yAxis: { type: 'value', scale: true, splitNumber: 4, axisLabel: { ...axis, formatter: (x) => x + unit },
-          splitLine: { lineStyle: { color: css('--sep') } } },
-        series: lines.map((l) => ({
-          type: 'line', name: l.label, smooth: 0.35, showSymbol: false, connectNulls: false,
-          lineStyle: { color: l.color, width: area ? 2.5 : 2 }, itemStyle: { color: l.color },
-          areaStyle: area ? { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: l.color + '55' }, { offset: 1, color: l.color + '00' }]) } : undefined,
-          data: l.data,
-        })),
-      }, true);
-      onZoom(false);
-    },
+    render(lines, opt) { next = [lines, opt]; if (!busy) swap(); },
   };
+
+  function draw(lines, { unit, decimals, area }) {
+    const axis = { color: css('--text-2'), fontSize: 12 };
+    const empty = lines.every((l) => !l.data.some((p) => p[1] !== null));
+    chart.setOption({
+      animation: false, // the fade in swap() is the only motion; ECharts' point morphing looked chaotic
+      grid: { left: 40, right: 8, top: 12, bottom: 24 },
+      dataZoom: [{ type: 'inside', xAxisIndex: [0], filterMode: 'none', zoomOnMouseWheel: false, moveOnMouseWheel: false, moveOnMouseMove: false }],
+      title: { show: empty, text: 'Нет данных за этот период', left: 'center', top: 'middle', textStyle: { color: css('--text-2'), fontSize: 14, fontWeight: 500 } },
+      tooltip: {
+        trigger: 'axis', backgroundColor: css('--card'), borderWidth: 0,
+        extraCssText: 'border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.15)', textStyle: { color: css('--text') },
+        formatter: (ps) => {
+          const t = new Date(ps[0].value[0]).toLocaleString('ru', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+          return esc(t) + ps.map((p) => `<br>${p.marker}${esc(p.seriesName)} <b>${p.value[1] == null ? '—' : fmt(p.value[1], decimals) + unit}</b>`).join('');
+        },
+        axisPointer: { lineStyle: { color: css('--text-2'), type: 'solid' } },
+      },
+      xAxis: { type: 'time', axisLine: { show: false }, axisTick: { show: false }, splitLine: { show: false },
+        axisLabel: { ...axis, hideOverlap: true } },
+      yAxis: { type: 'value', scale: true, splitNumber: 4, axisLabel: { ...axis, formatter: (x) => x + unit },
+        splitLine: { lineStyle: { color: css('--sep') } } },
+      series: lines.map((l) => ({
+        type: 'line', name: l.label, smooth: 0.35, showSymbol: false, connectNulls: false,
+        lineStyle: { color: l.color, width: area ? 2.5 : 2 }, itemStyle: { color: l.color },
+        areaStyle: area ? { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: l.color + '55' }, { offset: 1, color: l.color + '00' }]) } : undefined,
+        data: l.data,
+      })),
+    }, true);
+    onZoom(false);
+  }
 }
