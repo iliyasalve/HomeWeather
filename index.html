@@ -20,8 +20,6 @@
     <div class="actions">
       <!-- Chrome on a computer: Bluetooth + folder. Elsewhere: open the CSV files. -->
       <button class="pill quiet icon" type="button" popovertarget="prefs" data-i18n-aria="prefs" data-i18n-title="prefs"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h8m4 0h2M3 14h2m4 0h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="13" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-      <a class="pill quiet" id="setup" href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener" hidden data-i18n="setup" data-i18n-title="setupTitle"></a>
-      <button class="pill quiet" id="folder" type="button" hidden data-i18n-title="folderTitle"></button>
       <button class="pill" id="sync" type="button" hidden data-i18n="sync"></button>
       <label class="pill" id="open" hidden><span data-i18n="open"></span><input type="file" id="files" accept=".csv,text/csv" multiple hidden></label>
     </div>
@@ -84,6 +82,8 @@
     <button type="button" data-v="light" data-i18n="light"></button>
     <button type="button" data-v="dark" data-i18n="dark"></button>
   </div>
+  <button class="row" id="folder" type="button" hidden data-i18n-title="folderTitle"></button>
+  <a class="row" id="setup" href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener" hidden data-i18n="setup" data-i18n-title="setupTitle"></a>
 </div>
 
 <script type="module" src="src/app.js"></script>
