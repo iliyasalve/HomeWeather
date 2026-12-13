@@ -71,8 +71,14 @@ function setData(historyText, devicesText) {
   render();
 }
 async function loadFolder() {
+  $('folder').hidden = false;
+  $('folder').textContent = `Папка «${st.folderName()}»`;
   setData(await st.readFile('history.csv'), await st.readFile('devices.csv'));
 }
+async function chooseFolder() {
+  try { await st.pickFolder(); await loadFolder(); } catch (e) { if (e.name !== 'AbortError') status(e.message, true); }
+}
+$('folder').onclick = chooseFolder;
 
 // ---------- render ----------
 const labelOf = (id) => state.devices.find((d) => d.device === id)?.label ?? id;
@@ -298,7 +304,6 @@ async function start() {
     return empty(`Разрешите доступ к папке «${st.folderName()}»`, 'Chrome спрашивает об этом после перезапуска. Данные остаются в папке, страница только читает и дописывает их.', 'Разрешить доступ',
       async () => { if (await st.requestAccess()) await loadFolder(); });
   }
-  empty('Где хранить данные?', 'Выберите папку: страница будет хранить в ней историю (history.csv) и список термометров (devices.csv). Это обычные файлы — их можно открыть в Numbers или Excel.', 'Выбрать папку',
-    async () => { try { await st.pickFolder(); await loadFolder(); } catch (e) { if (e.name !== 'AbortError') status(e.message, true); } });
+  empty('Где хранить данные?', 'Выберите папку: страница будет хранить в ней историю (history.csv) и список термометров (devices.csv). Это обычные файлы — их можно открыть в Numbers или Excel.', 'Выбрать папку', chooseFolder);
 }
 start();

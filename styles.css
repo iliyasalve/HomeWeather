@@ -29,6 +29,8 @@ h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: .01em; }
 .actions { display: flex; gap: 8px; }
 .pill { background: var(--card); padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--hum); }
 .pill.primary { background: var(--hum); color: #fff; }
+.pill.quiet { color: var(--text-2); font-weight: 500; }
+.rooms .room:focus-visible { outline-offset: -3px; }
 
 /* Room cards */
 .rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
