@@ -1,4 +1,5 @@
 // Web Bluetooth (Chrome desktop): add a pvvx thermometer, read live values, download history.
+import { t } from './prefs.js';
 import { SERVICE, CHAR, cmdGetConfig, cmdGetMac, cmdGetMemo, cmdGetLive, cmdSetTime, parseNotification, localEpochToUtcIso, deviceIdFromMac } from './pvvx.js';
 
 const RECORD_MS = 30 * 60e3;
@@ -29,7 +30,7 @@ async function open(device) {
     device.gatt.connect(),
     new Promise((_, reject) => setTimeout(() => {
       device.gatt.disconnect();
-      reject(new Error('термометр не ответил за 20 с — поднесите ближе или проверьте батарейку'));
+      reject(new Error(t('errTimeout')));
     }, CONNECT_MS)),
   ]));
   const svc = await step('service 0x1F10', () => server.getPrimaryService(SERVICE));
@@ -76,17 +77,17 @@ async function open(device) {
     await send(cmdGetConfig());
     cfg = await next(['config'], 5e3);
   }
-  if (!cfg) { close(); throw new Error('Нет ответа на запрос настроек (55): прошивка не pvvx или термометр занят другим приложением'); }
+  if (!cfg) { close(); throw new Error(t('errConfig')); }
   await send(cmdGetMac());
   const m = await next(['mac'], 5e3);
-  if (!m) { close(); throw new Error('Термометр не сообщил MAC'); }
+  if (!m) { close(); throw new Error(t('errMac')); }
   return { id: deviceIdFromMac(m.mac), mac: m.mac, next, send, close };
 }
 
 async function live(session) {
   await session.send(cmdGetLive(1));
   const m = await session.next(['live'], 15e3);
-  if (!m) throw new Error('Термометр не прислал показания');
+  if (!m) throw new Error(t('errLive'));
   return { tempC: m.tempC, humidity: m.humidity };
 }
 

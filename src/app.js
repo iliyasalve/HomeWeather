@@ -4,11 +4,12 @@ import * as ble from './ble.js';
 import * as csv from './csv.js';
 import { series, lowBattery } from './aggregate.js';
 import { sparkline, createDetailChart } from './chart.js';
+import { t, num, lang, LANGS, translatePage, setLang, theme, setTheme, onSystemTheme } from './prefs.js';
 
 const $ = (id) => document.getElementById(id);
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const fmt = (x, d = 1) => x.toFixed(d).replace('.', ',');
+const fmt = num;
 const isoNow = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 // Chrome on a computer can talk Bluetooth and write the folder; anything else only views CSV files.
@@ -31,18 +32,18 @@ function status(text, bad = false) {
   $('status').classList.toggle('bad', bad);
 }
 function ago(ts) {
-  const m = Math.round((Date.now() - Date.parse(ts)) / 60e3);
-  if (m < 1) return 'только что';
-  if (m < 60) return `${m} мин назад`;
-  if (m < 48 * 60) return `${Math.round(m / 60)} ч назад`;
-  return `${Math.round(m / 1440)} дн назад`;
+  const m = Math.round((Date.now() - Date.parse(ts)) / 60e3), rtf = new Intl.RelativeTimeFormat(lang, { style: 'short' });
+  if (m < 1) return t('justNow');
+  if (m < 60) return rtf.format(-m, 'minute');
+  if (m < 48 * 60) return rtf.format(-Math.round(m / 60), 'hour');
+  return rtf.format(-Math.round(m / 1440), 'day');
 }
 function dataStatus() {
   const newest = [...state.latest.values()].map((r) => r.ts).sort().at(-1);
-  if (!newest) return status(state.devices.length ? 'Данных пока нет — синхронизируйте' : '');
-  const t = new Date(newest);
-  const today = t.toDateString() === new Date().toDateString();
-  status(`Данные на ${today ? '' : t.toLocaleDateString('ru', { day: 'numeric', month: 'short' }) + ', '}${t.toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' })}`);
+  if (!newest) return status(state.devices.length ? t('noDataYet') : '');
+  const d = new Date(newest);
+  const today = d.toDateString() === new Date().toDateString();
+  status(t('dataAt', { time: `${today ? '' : d.toLocaleDateString(lang, { day: 'numeric', month: 'short' }) + ', '}${d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}` }));
 }
 
 // ---------- empty states ----------
@@ -72,7 +73,7 @@ function setData(historyText, devicesText) {
 }
 async function loadFolder() {
   $('folder').hidden = false;
-  $('folder').textContent = `Папка «${st.folderName()}»`;
+  $('folder').textContent = t('folder', { name: st.folderName() });
   setData(await st.readFile('history.csv'), await st.readFile('devices.csv'));
 }
 async function chooseFolder() {
@@ -89,8 +90,8 @@ function render() {
   dataStatus();
   if (!state.devices.length) {
     return FULL
-      ? empty('Добавьте первый термометр', 'Включите термометр рядом с компьютером. Chrome покажет список устройств — выберите свой, проверьте показания и дайте ему название.', 'Добавить термометр', startAdd)
-      : empty('Нет термометров', 'Откройте history.csv и devices.csv из папки с данными.', 'Открыть файлы', () => $('files').click());
+      ? empty(t('addFirstTitle'), t('addFirstText'), t('addThermometer'), startAdd)
+      : empty(t('noThermTitle'), t('noThermText'), t('open'), () => $('files').click());
   }
   empty(null);
   $('detail').hidden = false;
@@ -104,7 +105,7 @@ function renderRooms() {
   $('rooms').innerHTML = state.devices.map((d) => {
     const l = state.latest.get(d.device);
     const low = lowBattery(state.history, d.device);
-    const meta = !l ? 'Нет данных' : low ? 'Замените батарейку' : ago(l.ts);
+    const meta = !l ? t('noData') : low ? t('lowBattery') : ago(l.ts);
     return `<button class="room" type="button" data-dev="${esc(d.device)}" aria-current="${state.chosen.includes(d.device)}">
       <span class="name">${esc(d.label)}</span>
       <span class="t">${valueText(l, 'tempC')}</span>
@@ -112,7 +113,7 @@ function renderRooms() {
       <span class="meta${low ? ' warn' : ''}">${meta}</span>
       <svg viewBox="0 0 100 36" preserveAspectRatio="none" data-spark="${esc(d.device)}" aria-hidden="true"></svg>
     </button>`;
-  }).join('') + (FULL ? '<button class="room add" type="button" id="add-card">+ Термометр</button>' : '');
+  }).join('') + (FULL ? '<button class="room add" type="button" id="add-card">' + esc(t('addCard')) + '</button>' : '');
   for (const svg of $('rooms').querySelectorAll('[data-spark]')) {
     sparkline(svg, series(state.history, svg.dataset.spark, 'day', now, 'tempC'), css('--temp'));
   }
@@ -124,7 +125,7 @@ $('reset').onclick = () => detail.reset();
 function renderDetail() {
   const { metric, period, chosen } = state;
   const multi = chosen.length > 1, d = metric === 'tempC' ? 1 : 0, u = UNIT[metric].trim();
-  $('d-name').textContent = multi ? 'Сравнение' : labelOf(chosen[0]);
+  $('d-name').textContent = multi ? t('compare') : labelOf(chosen[0]);
 
   $('pick').innerHTML = state.devices.map((x) => {
     const on = chosen.includes(x.device);
@@ -141,7 +142,7 @@ function renderDetail() {
     const vals = per[0].data.map((p) => p[1]).filter((v) => v !== null);
     $('d-now').textContent = valueText(state.latest.get(chosen[0]), metric);
     $('d-stats').innerHTML = vals.length
-      ? `<span>Мин <b>${fmt(Math.min(...vals), d)}${u}</b></span><span>Ср <b>${fmt(vals.reduce((a, b) => a + b, 0) / vals.length, d)}${u}</b></span><span>Макс <b>${fmt(Math.max(...vals), d)}${u}</b></span>`
+      ? `<span>${t('min')} <b>${fmt(Math.min(...vals), d)}${u}</b></span><span>${t('avg')} <b>${fmt(vals.reduce((a, b) => a + b, 0) / vals.length, d)}${u}</b></span><span>${t('max')} <b>${fmt(Math.max(...vals), d)}${u}</b></span>`
       : '';
   }
 
@@ -177,7 +178,29 @@ function tabs(id, apply) {
 }
 tabs('metric', (b) => { state.metric = b.dataset.m; });
 tabs('period', (b) => { state.period = b.dataset.p; });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => state.devices.length && render());
+
+// ---------- settings: language + theme ----------
+const rerender = () => { if (state.devices.length) render(); };
+onSystemTheme(rerender);
+$('lang-seg').innerHTML = Object.entries(LANGS).map(([k, v]) => `<button type="button" data-v="${k}">${v}</button>`).join('');
+function markPrefs() {
+  for (const [id, cur] of [['lang-seg', lang], ['theme-seg', theme()]]) {
+    for (const b of $(id).children) b.setAttribute('aria-checked', b.dataset.v === cur);
+  }
+}
+$('lang-seg').addEventListener('click', (e) => { const v = e.target.closest('[data-v]')?.dataset.v; if (v && v !== lang) setLang(v); });
+$('theme-seg').addEventListener('click', (e) => {
+  const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return;
+  setTheme(v, rerender); markPrefs();
+});
+$('prefs').addEventListener('beforetoggle', (e) => { // open under the settings button
+  if (e.newState !== 'open') return;
+  const r = document.querySelector('[popovertarget=prefs]').getBoundingClientRect();
+  const w = Math.min(300, innerWidth - 16); // same as the CSS width
+  Object.assign($('prefs').style, { top: r.bottom + 8 + 'px', left: Math.max(8, Math.min(r.right, innerWidth - 8) - w) + 'px' });
+});
+translatePage();
+markPrefs();
 
 // ---------- add a thermometer ----------
 // The person must see live readings from the device they picked and confirm it is theirs:
@@ -187,7 +210,7 @@ function startAdd() {
   const dlg = $('add-dlg');
   for (const id of ['add-live', 'add-form', 'add-refresh', 'add-ok']) $(id).hidden = true;
   $('add-delta').textContent = '';
-  $('add-text').textContent = 'Выберите термометр в окне Chrome. Если их несколько, выберите тот, у которого сигнал сильнее.';
+  $('add-text').textContent = t('pickInChrome');
   dlg.showModal();
   // requestDevice must run inside the click, before any other await.
   ble.pickThermometer().then(async (c) => {
@@ -197,16 +220,16 @@ function startAdd() {
     showLive(c.live);
     $('add-live').hidden = false;
     if (dup) {
-      $('add-text').textContent = `Этот термометр уже добавлен как «${dup.label}».`;
+      $('add-text').textContent = t('alreadyAdded', { label: dup.label });
       return;
     }
-    $('add-text').textContent = 'Подышите на термометр и нажмите «Обновить»: влажность должна вырасти. Так видно, что это ваш, а не соседский.';
+    $('add-text').textContent = t('breathe');
     $('add-form').hidden = $('add-refresh').hidden = $('add-ok').hidden = false;
     $('add-ok').disabled = false;
     $('add-name').focus();
   }).catch((e) => {
     if (e.name === 'NotFoundError') { dlg.close(); return; } // chooser cancelled
-    $('add-text').textContent = 'Не удалось подключиться: ' + e.message;
+    $('add-text').textContent = t('connectFailed', { msg: e.message });
   });
 }
 function showLive(l) {
@@ -219,10 +242,10 @@ $('add-refresh').onclick = async () => {
     const l = await ble.readLive(adding.device);
     showLive(l);
     const dh = l.humidity - adding.firstHumidity;
-    $('add-delta').textContent = dh >= 1.5 ? `Влажность выросла на ${fmt(dh, 0)} % — это ваш термометр` : `Изменение влажности: ${dh >= 0 ? '+' : ''}${fmt(dh, 1)} %`;
+    $('add-delta').textContent = dh >= 1.5 ? t('humUp', { n: fmt(dh, 0) }) : t('humDelta', { n: (dh >= 0 ? '+' : '') + fmt(dh, 1) });
     $('add-delta').classList.toggle('up', dh >= 1.5);
   } catch (e) {
-    $('add-delta').textContent = 'Не удалось прочитать: ' + e.message;
+    $('add-delta').textContent = t('readFailed', { msg: e.message });
   } finally { $('add-refresh').disabled = false; }
 };
 $('add-ok').onclick = async () => {
@@ -236,9 +259,9 @@ $('add-ok').onclick = async () => {
     $('add-dlg').close();
     $('add-name').value = '';
     await loadFolder();
-    status(`«${label}» добавлен. Нажмите «Синхронизировать», чтобы загрузить историю.`);
+    status(t('added', { label }));
   } catch (e) {
-    $('add-text').textContent = 'Не удалось сохранить: ' + e.message;
+    $('add-text').textContent = t('saveFailed', { msg: e.message });
   }
 };
 $('add-cancel').onclick = () => {
@@ -259,14 +282,14 @@ $('sync').onclick = async () => {
     const lastTs = (id) => state.history.filter((r) => r.device === id).map((r) => r.ts).sort().at(-1) ?? null;
     let queue = [...new Set([...(await ble.permittedDevices()), ...known.values()])];
     if (!queue.length) {
-      status('Выберите термометр в окне Chrome');
+      status(t('chooseInChrome'));
       queue = [await ble.chooseDevice()];
     }
     for (const dev of queue) {
       try {
-        status(`Синхронизация${done.size ? ` (${done.size}/${mine.size})` : ''}…`);
+        status(done.size ? t('syncingN', { done: done.size, all: mine.size }) : t('syncing'));
         const res = await ble.syncDevice(dev, (id) => mine.has(id) && !done.has(id), lastTs,
-          (n) => status(`${labelOf([...mine].find((id) => !done.has(id)) ?? '')}: получено ${n}…`));
+          (n) => status(t('received', { label: labelOf([...mine].find((id) => !done.has(id)) ?? ''), n })));
         if (res.skipped) continue;
         known.set(res.id, dev);
         done.add(res.id);
@@ -277,10 +300,10 @@ $('sync').onclick = async () => {
     }
     const missed = state.devices.filter((d) => !done.has(d.device)).map((d) => d.label);
     await loadFolder();
-    status([...results, ...missed.map((l) => `${l}: не найден`)].join(', ') || 'Нечего синхронизировать', missed.length > 0);
+    status([...results, ...missed.map((l) => t('notFound', { label: l }))].join(', ') || t('nothing'), missed.length > 0);
   } catch (e) {
     if (e.name === 'NotFoundError') dataStatus(); // chooser cancelled
-    else status('Синхронизация не удалась: ' + e.message, true);
+    else status(t('syncFailed', { msg: e.message }), true);
   } finally {
     syncing = false;
     $('sync').disabled = false;
@@ -302,9 +325,9 @@ async function start() {
   const s = await st.restoreFolder().catch(() => 'none');
   if (s === 'ok') return loadFolder();
   if (s === 'need-permission') {
-    return empty(`Разрешите доступ к папке «${st.folderName()}»`, 'Chrome спрашивает об этом после перезапуска. Данные остаются в папке, страница только читает и дописывает их.', 'Разрешить доступ',
+    return empty(t('permTitle', { name: st.folderName() }), t('permText'), t('allow'),
       async () => { if (await st.requestAccess()) await loadFolder(); });
   }
-  empty('Где хранить данные?', 'Выберите папку: страница будет хранить в ней историю (history.csv) и список термометров (devices.csv). Это обычные файлы — их можно открыть в Numbers или Excel.', 'Выбрать папку', chooseFolder);
+  empty(t('whereTitle'), t('whereText'), t('chooseFolder'), chooseFolder);
 }
 start();

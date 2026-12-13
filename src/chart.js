@@ -1,8 +1,16 @@
 // Charts: card sparklines (plain SVG) and the detail chart (ECharts, loaded globally by index.html).
 
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const fmt = (x, d) => x.toFixed(d).replace('.', ',');
+import { t, num as fmt, lang } from './prefs.js';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** Time-axis label in the page language: year on 1 Jan, month on the 1st, day at midnight, else the time. */
+function tick(v) {
+  const d = new Date(v);
+  if (d.getHours() || d.getMinutes()) return d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
+  if (d.getDate() !== 1) return d.toLocaleDateString(lang, { day: 'numeric', month: 'short' });
+  return d.getMonth() ? d.toLocaleDateString(lang, { month: 'short' }) : String(d.getFullYear());
+}
 
 /** Small filled line for a room card. `points` = [timeMs, value][] ascending, nulls allowed. */
 export function sparkline(svg, points, color) {
@@ -74,19 +82,19 @@ export function createDetailChart(el, onZoom) {
       animation: false, // the fade in swap() is the only motion; ECharts' point morphing looked chaotic
       grid: { left: 40, right: 8, top: 12, bottom: 24 },
       dataZoom: [{ type: 'inside', xAxisIndex: [0], filterMode: 'none', zoomOnMouseWheel: false, moveOnMouseWheel: false, moveOnMouseMove: false }],
-      title: { show: empty, text: 'Нет данных за этот период', left: 'center', top: 'middle', textStyle: { color: css('--text-2'), fontSize: 14, fontWeight: 500 } },
+      title: { show: empty, text: t('chartEmpty'), left: 'center', top: 'middle', textStyle: { color: css('--text-2'), fontSize: 14, fontWeight: 500 } },
       tooltip: {
         trigger: 'axis', backgroundColor: css('--card'), borderWidth: 0,
         extraCssText: 'border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.15)', textStyle: { color: css('--text') },
         formatter: (ps) => {
-          const t = new Date(ps[0].value[0]).toLocaleString('ru', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-          return esc(t) + ps.map((p) => `<br>${p.marker}${esc(p.seriesName)} <b>${p.value[1] == null ? '—' : fmt(p.value[1], decimals) + unit}</b>`).join('');
+          const when = new Date(ps[0].value[0]).toLocaleString(lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+          return esc(when) + ps.map((p) => `<br>${p.marker}${esc(p.seriesName)} <b>${p.value[1] == null ? '—' : fmt(p.value[1], decimals) + unit}</b>`).join('');
         },
         axisPointer: { lineStyle: { color: css('--text-2'), type: 'solid' } },
       },
       xAxis: { type: 'time', axisLine: { show: false }, axisTick: { show: false }, splitLine: { show: false },
-        axisLabel: { ...axis, hideOverlap: true } },
-      yAxis: { type: 'value', scale: true, splitNumber: 4, axisLabel: { ...axis, formatter: (x) => x + unit },
+        axisLabel: { ...axis, hideOverlap: true, formatter: tick } },
+      yAxis: { type: 'value', scale: true, splitNumber: 4, axisLabel: { ...axis, formatter: (x) => x.toLocaleString(lang) + unit },
         splitLine: { lineStyle: { color: css('--sep') } } },
       series: lines.map((l) => ({
         type: 'line', name: l.label, smooth: 0.35, showSymbol: false, connectNulls: false,

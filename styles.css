@@ -3,13 +3,12 @@
   --bg: #f2f2f7; --card: #ffffff; --text: #000; --text-2: #6e6e73; --sep: #e5e5ea;
   --temp: #ff9500; --hum: #007aff; --warn: #ff3b30; --fill: rgba(120,120,128,.12);
   --c1: #ff9500; --c2: #007aff; --c3: #34c759; --c4: #af52de; --c5: #ff2d55;
-  color-scheme: light dark;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #000; --card: #1c1c1e; --text: #fff; --text-2: #98989f; --sep: #38383a;
-    --temp: #ff9f0a; --hum: #0a84ff; --warn: #ff453a; --fill: rgba(120,120,128,.24);
-    --c1: #ff9f0a; --c2: #0a84ff; --c3: #30d158; --c4: #bf5af2; --c5: #ff375f; }
-}
+/* data-theme is set by the <head> script and src/prefs.js: Auto follows the system, or the person's choice. */
+:root[data-theme='dark'] { --bg: #000; --card: #1c1c1e; --text: #fff; --text-2: #98989f; --sep: #38383a;
+  --temp: #ff9f0a; --hum: #0a84ff; --warn: #ff453a; --fill: rgba(120,120,128,.24);
+  --c1: #ff9f0a; --c2: #0a84ff; --c3: #30d158; --c4: #bf5af2; --c5: #ff375f; color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--text);
@@ -31,6 +30,13 @@ h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: .01em; }
 .pill.primary { background: var(--hum); color: #fff; }
 a.pill { text-decoration: none; }
 .pill.quiet { color: var(--text-2); font-weight: 500; }
+.pill.icon { padding: 9px 11px; line-height: 0; }
+.pill.icon svg { width: 18px; height: 18px; }
+/* Settings popover; app.js places it under its button */
+.prefs { position: fixed; inset: auto; margin: 0; border: 0; border-radius: 18px; padding: 14px 16px 16px;
+  width: min(300px, calc(100vw - 16px)); background: var(--card); color: var(--text); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.prefs p { margin: 12px 0 -6px; font-size: 13px; color: var(--text-2); }
+.prefs p:first-child { margin-top: 0; }
 .rooms .room:focus-visible { outline-offset: -3px; }
 
 /* Room cards */
@@ -61,8 +67,8 @@ a.pill { text-decoration: none; }
 .back { display: none; color: var(--hum); font-size: 17px; padding: 4px 0; }
 .seg { display: flex; background: var(--fill); border-radius: 9px; padding: 2px; margin-top: 14px; }
 .seg button { flex: 1; padding: 6px 4px; border-radius: 7px; font-size: 14px; font-weight: 500; }
-.seg button[aria-selected='true'] { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
-@media (prefers-color-scheme: dark) { .seg button[aria-selected='true'] { background: #636366; } }
+.seg button:is([aria-selected='true'], [aria-checked='true']) { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
+[data-theme='dark'] .seg button:is([aria-selected='true'], [aria-checked='true']) { background: #636366; }
 .pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .pick button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
   background: var(--fill); font-size: 14px; font-weight: 500; color: var(--text-2); }
