@@ -83,13 +83,16 @@ async function live(session) {
   return { tempC: m.tempC, humidity: m.humidity };
 }
 
+/** System chooser (needs a user gesture). */
+export const chooseDevice = () => navigator.bluetooth.requestDevice({
+  // 'LYWSD03': Chrome on macOS may still show the stock name cached before reflashing
+  filters: [{ namePrefix: 'ATC' }, { namePrefix: 'LYWSD03' }],
+  optionalServices: [SERVICE, 0x181a, 0xfcd2],
+});
+
 /** System chooser → connect → id by MAC + first live reading. Caller confirms ownership. */
 export async function pickThermometer() {
-  const device = await navigator.bluetooth.requestDevice({
-    // 'LYWSD03': Chrome on macOS may still show the stock name cached before reflashing
-    filters: [{ namePrefix: 'ATC' }, { namePrefix: 'LYWSD03' }],
-    optionalServices: [SERVICE, 0x181a, 0xfcd2],
-  });
+  const device = await chooseDevice();
   const s = await open(device);
   try {
     return { device, id: s.id, mac: s.mac, live: await live(s) };
