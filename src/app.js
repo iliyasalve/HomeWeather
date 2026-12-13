@@ -179,6 +179,7 @@ $('pick-menu').addEventListener('click', toggleRoom); // menu stays open: severa
 // Room chips stay on one line; those that don't fit move into the «More N» menu.
 function fitPick() {
   const box = $('pick'), more = $('pick-more'), chips = [...box.querySelectorAll('[data-room]')];
+  if (!more) return; // ResizeObserver fires before the first render
   for (const c of chips) c.hidden = false;
   more.hidden = true;
   let n = 0;
