@@ -78,3 +78,22 @@ export function localEpochToUtcIso(localEpoch) {
 function utcMsToLocalEpoch(utcMs) {
   return Math.floor(utcMs / 1000) - new Date(utcMs).getTimezoneOffset() * 60;
 }
+
+/**
+ * Collect history records (the device sends them newest first) until one is not newer than `sinceTs`,
+ * the end marker, or silence. Works for any logging interval: no need to guess how many to ask for.
+ * `next(types)` resolves the next notification of those types, or null on silence.
+ */
+export async function readNewRecords(next, device, sinceTs, onProgress = () => {}) {
+  const rows = [];
+  for (;;) {
+    const m = await next(['record', 'end']);
+    if (!m || m.type === 'end') break;
+    const ts = localEpochToUtcIso(m.localEpoch);
+    if (!ts) continue; // clock not set when this was logged
+    if (sinceTs && ts <= sinceTs) break; // reached what we already have
+    rows.push({ device, ts, tempC: m.tempC, humidity: m.humidity, batteryMv: m.batteryMv });
+    onProgress(rows.length);
+  }
+  return rows;
+}

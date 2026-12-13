@@ -74,3 +74,21 @@ test('get MAC command and reply → stable device id', () => {
   assert.deepEqual(m, { type: 'mac', mac: 'A4:C1:38:A2:B0:BD' });
   assert.equal(p.deviceIdFromMac(m.mac), 'ATC_A2B0BD');
 });
+
+test('readNewRecords stops at the first record already saved, whatever the logging interval', async () => {
+  const at = (iso) => Date.parse(iso) / 1000 + 3600; // device clock is Paris local time; Dec = UTC+1
+  const rec = (iso) => ({ type: 'record', localEpoch: at(iso), tempC: 20, humidity: 50, batteryMv: 2900 });
+  // newest first, 10-minute steps: a 30-minute guess would have asked for too few
+  const stream = [rec('2026-12-13T12:30:00Z'), rec('2026-12-13T12:20:00Z'), rec('2026-12-13T12:10:00Z'),
+    rec('2026-12-13T12:00:00Z'), rec('2026-12-13T11:50:00Z')];
+  const next = async () => stream.shift() ?? null;
+  const rows = await p.readNewRecords(next, 'ATC_X', '2026-12-13T12:00:00Z');
+  assert.deepEqual(rows.map((r) => r.ts), ['2026-12-13T12:30:00Z', '2026-12-13T12:20:00Z', '2026-12-13T12:10:00Z']);
+  assert.equal(stream.length, 1, 'stopped reading at the saved record');
+});
+
+test('readNewRecords with nothing saved reads to the end marker', async () => {
+  const stream = [{ type: 'record', localEpoch: Date.parse('2026-12-13T13:00:00Z') / 1000, tempC: 1, humidity: 2, batteryMv: 3 }, { type: 'end' }];
+  const rows = await p.readNewRecords(async () => stream.shift() ?? null, 'ATC_X', null);
+  assert.equal(rows.length, 1);
+});

@@ -1,8 +1,7 @@
 // Web Bluetooth (Chrome desktop): add a pvvx thermometer, read live values, download history.
 import { t } from './prefs.js';
-import { SERVICE, CHAR, cmdGetConfig, cmdGetMac, cmdGetMemo, cmdGetLive, cmdSetTime, parseNotification, localEpochToUtcIso, deviceIdFromMac } from './pvvx.js';
+import { SERVICE, CHAR, cmdGetConfig, cmdGetMac, cmdGetMemo, cmdGetLive, cmdSetTime, parseNotification, deviceIdFromMac, readNewRecords } from './pvvx.js';
 
-const RECORD_MS = 30 * 60e3;
 const IDLE_MS = 20e3; // no notification this long → give up, keep what we have
 const CONNECT_MS = 20e3; // a healthy connect takes ~1–6 s; beyond this the link is stuck
 const SETTLE_MS = 1500; // GraphMemo waits this long after subscribing; macOS drops replies sent sooner
@@ -133,22 +132,14 @@ export async function syncDevice(device, isMine, sinceFor, onProgress = () => {}
   const s = await open(device);
   if (!isMine(s.id)) { s.close(); return { id: s.id, rows: [], skipped: true }; }
   const sinceTs = sinceFor(s.id);
-  const rows = [];
+  let rows = [];
   try {
-    const count = sinceTs ? Math.ceil((Date.now() - Date.parse(sinceTs)) / RECORD_MS) + 4 : 0xffff;
-    await s.send(cmdGetMemo(count));
-    for (;;) {
-      const m = await s.next(['record', 'end']);
-      if (!m || m.type === 'end') break;
-      const ts = localEpochToUtcIso(m.localEpoch);
-      if (!ts) continue;
-      rows.push({ device: s.id, ts, tempC: m.tempC, humidity: m.humidity, batteryMv: m.batteryMv });
-      onProgress(rows.length);
-    }
-    if (device.gatt.connected) {
-      await s.send(cmdSetTime(new Date()));
-      await s.next(['time'], 3e3);
-    }
+    // Clock first: reading stops early by disconnecting, so there is no "after" to do it in.
+    await s.send(cmdSetTime(new Date()));
+    await s.next(['time'], 3e3);
+    // Ask for the whole memory; readNewRecords stops at the first record we already have.
+    await s.send(cmdGetMemo(0xffff));
+    rows = await readNewRecords(s.next, s.id, sinceTs, onProgress);
   } catch (e) {
     if (!rows.length) throw e;
   } finally {
