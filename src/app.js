@@ -199,6 +199,13 @@ $('prefs').addEventListener('beforetoggle', (e) => { // open under the settings 
   const w = Math.min(300, innerWidth - 16); // same as the CSS width
   Object.assign($('prefs').style, { top: r.bottom + 8 + 'px', left: Math.max(8, Math.min(r.right, innerWidth - 8) - w) + 'px' });
 });
+$('help').onclick = () => {
+  $('prefs').hidePopover();
+  $('help-body').innerHTML = t('helpHtml'); // our own text from prefs.js, not user data
+  $('help-dlg').showModal();
+  $('help-dlg').scrollTop = 0; // focus on «Done» would scroll to the end
+};
+$('help-close').onclick = () => $('help-dlg').close();
 translatePage();
 markPrefs();
 
