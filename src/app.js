@@ -206,6 +206,17 @@ $('help').onclick = () => {
   $('help-dlg').scrollTop = 0; // focus on «Done» would scroll to the end
 };
 $('help-close').onclick = () => $('help-dlg').close();
+$('help-body').addEventListener('click', async (e) => { // «Copy address»: chrome:// pages can't be linked to, only pasted
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  try {
+    await navigator.clipboard.writeText(b.dataset.copy);
+    b.textContent = t('copied');
+  } catch { // clipboard blocked: show the address selected, ready for ⌘C
+    const code = Object.assign(document.createElement('code'), { textContent: b.dataset.copy });
+    b.replaceWith(code);
+    getSelection().selectAllChildren(code);
+  }
+});
 translatePage();
 markPrefs();
 

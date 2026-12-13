@@ -34,20 +34,35 @@ const D = {
     errTimeout: 'термометр не ответил за 20 с — поднесите ближе или проверьте батарейку',
     errConfig: 'Нет ответа на запрос настроек (55): прошивка не pvvx или термометр занят другим приложением',
     errMac: 'Термометр не сообщил MAC', errLive: 'Термометр не прислал показания',
-    help: 'Как пользоваться', done: 'Готово',
-    helpHtml: `<h3>На компьютере, в Chrome</h3>
+    help: 'Как пользоваться', done: 'Готово', copied: 'Скопировано ✓',
+    helpHtml: `<h3>Что это</h3>
+<p>Страница показывает, какой дома была температура и влажность — за день, неделю, месяц или год. Термометры сами запоминают показания каждые полчаса, а страница забирает их по Bluetooth и сохраняет в файлы на вашем компьютере.</p>
+<h3>Первый запуск на компьютере</h3>
+<p>Нужен браузер <b>Google Chrome</b>: в Safari Bluetooth не работает.</p>
 <ol>
-<li><b>Один раз включите флаг</b> <code>chrome://flags/#enable-web-bluetooth-new-permissions-backend</code> → Enabled и перезапустите Chrome. Без него Chrome забывает термометры после перезагрузки страницы и при каждой синхронизации просит выбрать их заново.</li>
-<li><b>Выберите папку для данных.</b> Лучше в iCloud Drive — тогда файлы будут видны и на iPhone. Сменить папку можно в этом меню.</li>
-<li><b>Добавьте термометр:</b> «+ Термометр» → выберите его в окне Chrome → подышите на него и нажмите «Обновить». Если влажность выросла, это ваш, а не соседский. Дайте название комнате.</li>
-<li><b>Синхронизируйте регулярно,</b> например раз в неделю. Термометр сам записывает показания каждые 30 минут, но его память ограничена: старые записи со временем затираются.</li>
+<li><b>Разрешите Chrome запоминать термометры.</b> Иначе он будет каждый раз спрашивать, к какому термометру подключиться. Это делается один раз:
+<ol type="a">
+<li>Нажмите <button type="button" class="copy" data-copy="chrome://flags/#enable-web-bluetooth-new-permissions-backend">Скопировать адрес</button></li>
+<li>Откройте в Chrome новую вкладку (⌘T на Mac, Ctrl+T на Windows), щёлкните по адресной строке вверху, вставьте адрес (⌘V или Ctrl+V) и нажмите Enter.</li>
+<li>Откроется страница служебных настроек Chrome, нужная строка будет подсвечена: «Use the new permissions backend for Web Bluetooth». В списке справа от неё выберите <b>Enabled</b>.</li>
+<li>Внизу появится кнопка <b>Relaunch</b> («Перезапустить»). Нажмите её — Chrome перезапустится, открытые вкладки сохранятся.</li>
+</ol></li>
+<li><b>Выберите, где хранить данные.</b> Страница попросит папку. Удобнее всего создать папку в iCloud Drive, например «Термометры», — тогда данные будут видны и на iPhone. Когда Chrome спросит, можно ли изменять файлы в папке, разрешите.</li>
+<li><b>Добавьте термометр.</b> Положите его рядом с компьютером и нажмите «+ Термометр». Chrome покажет устройства поблизости — выберите своё и нажмите «Подключить». Потом подышите на термометр и нажмите «Обновить»: если влажность выросла, это точно ваш термометр, а не соседский. Придумайте название, например «Кухня».</li>
 </ol>
+<h3>Дальше</h3>
+<p>Примерно раз в неделю открывайте страницу и нажимайте «Синхронизировать». Память у термометра небольшая: если долго не забирать данные, самые старые пропадут.</p>
+<p>После перезапуска Chrome страница может попросить «Разрешить доступ» к папке — просто нажмите эту кнопку.</p>
 <h3>На iPhone</h3>
-<p>Safari не работает с Bluetooth, поэтому здесь только просмотр. Нажмите «Открыть файлы» и выберите history.csv и devices.csv из папки с данными.</p>
-<h3>График</h3>
-<p>Проведите по графику, чтобы приблизить участок, — «Весь период» вернёт обратно. Чтобы сравнить комнаты, нажмите на несколько названий над графиком.</p>
-<h3>Термометр</h3>
-<p>«Настроить термометр» открывает страницу прошивки pvvx: там меняются интервал измерений и рекламы, единицы, обновляется прошивка.</p>`,
+<p>На телефоне можно только смотреть графики. Нажмите «Открыть файлы», найдите папку с данными в iCloud Drive и отметьте оба файла: history.csv и devices.csv.</p>
+<h3>Как читать график</h3>
+<ul>
+<li>Вверху выберите, что смотреть — температуру или влажность — и за какой срок.</li>
+<li>Чтобы рассмотреть кусок графика подробнее, проведите по нему пальцем или мышью с зажатой кнопкой. «Весь период» вернёт как было.</li>
+<li>Чтобы сравнить комнаты, нажмите на названия нескольких комнат над графиком.</li>
+</ul>
+<h3>«Настроить термометр»</h3>
+<p>Этот пункт меню открывает сайт автора программы, которая работает внутри термометра. Там можно, например, поменять, как часто он измеряет. Если всё работает, заходить туда не нужно.</p>`,
   },
   en: {
     home: 'Home', rooms: 'Rooms', prefs: 'Settings', lang: 'Language', theme: 'Theme',
@@ -83,20 +98,35 @@ const D = {
     errTimeout: 'the thermometer did not answer within 20 s — bring it closer or check the battery',
     errConfig: 'No answer to the settings request (55): not pvvx firmware, or another app is using the thermometer',
     errMac: 'The thermometer did not report its MAC', errLive: 'The thermometer sent no readings',
-    help: 'How to use', done: 'Done',
-    helpHtml: `<h3>On a computer, in Chrome</h3>
+    help: 'How to use', done: 'Done', copied: 'Copied ✓',
+    helpHtml: `<h3>What this is</h3>
+<p>This page shows what the temperature and humidity were at home — over a day, a week, a month or a year. The thermometers remember a reading every half hour on their own; the page collects them over Bluetooth and saves them to files on your computer.</p>
+<h3>First time on a computer</h3>
+<p>You need <b>Google Chrome</b>: Bluetooth doesn’t work in Safari.</p>
 <ol>
-<li><b>Turn on one flag, once:</b> <code>chrome://flags/#enable-web-bluetooth-new-permissions-backend</code> → Enabled, then restart Chrome. Without it Chrome forgets the thermometers when the page reloads and asks you to pick them again on every sync.</li>
-<li><b>Choose a data folder.</b> iCloud Drive works best — the files then show up on your iPhone too. You can change the folder in this menu.</li>
-<li><b>Add a thermometer:</b> “+ Thermometer” → pick it in Chrome’s window → breathe on it and press “Refresh”. If humidity rose, it’s yours, not a neighbour’s. Give the room a name.</li>
-<li><b>Sync regularly,</b> for example once a week. The thermometer records every 30 minutes on its own, but its memory is limited and old records are eventually overwritten.</li>
+<li><b>Let Chrome remember your thermometers.</b> Otherwise it asks which thermometer to connect to every time. You only do this once:
+<ol type="a">
+<li>Press <button type="button" class="copy" data-copy="chrome://flags/#enable-web-bluetooth-new-permissions-backend">Copy address</button></li>
+<li>Open a new tab in Chrome (⌘T on a Mac, Ctrl+T on Windows), click the address bar at the top, paste (⌘V or Ctrl+V) and press Enter.</li>
+<li>Chrome’s advanced settings page opens with the right line highlighted: “Use the new permissions backend for Web Bluetooth”. In the menu to its right, choose <b>Enabled</b>.</li>
+<li>A <b>Relaunch</b> button appears at the bottom. Press it — Chrome restarts and keeps your open tabs.</li>
+</ol></li>
+<li><b>Choose where to keep the data.</b> The page asks for a folder. The easiest is a new folder in iCloud Drive, say “Thermometers” — then the data shows up on your iPhone too. When Chrome asks whether the page may change files in the folder, allow it.</li>
+<li><b>Add a thermometer.</b> Put it next to the computer and press “+ Thermometer”. Chrome lists nearby devices — pick yours and press “Pair”. Then breathe on the thermometer and press “Refresh”: if humidity went up, it’s definitely yours and not a neighbour’s. Give it a name, such as “Kitchen”.</li>
 </ol>
+<h3>After that</h3>
+<p>About once a week, open the page and press “Sync”. The thermometer’s memory is small: if you leave it too long, the oldest readings are lost.</p>
+<p>After Chrome restarts, the page may ask you to “Allow access” to the folder — just press that button.</p>
 <h3>On iPhone</h3>
-<p>Safari can’t use Bluetooth, so it’s view-only. Press “Open files” and pick history.csv and devices.csv from the data folder.</p>
-<h3>Chart</h3>
-<p>Drag across the chart to zoom in — “Full range” goes back. To compare rooms, tap several names above the chart.</p>
-<h3>Thermometer</h3>
-<p>“Thermometer settings” opens the pvvx firmware page: measurement and advertising intervals, units, firmware updates.</p>`,
+<p>On the phone you can only look at the charts. Press “Open files”, find the data folder in iCloud Drive and select both files: history.csv and devices.csv.</p>
+<h3>Reading the chart</h3>
+<ul>
+<li>At the top, choose what to see — temperature or humidity — and for how long.</li>
+<li>To look at part of the chart more closely, drag across it with your finger, or with the mouse button held down. “Full range” puts it back.</li>
+<li>To compare rooms, tap the names of several rooms above the chart.</li>
+</ul>
+<h3>“Thermometer settings”</h3>
+<p>This menu item opens the website of the person who wrote the program running inside the thermometer. There you can, for example, change how often it measures. If everything works, you don’t need to go there.</p>`,
   },
   fr: {
     home: 'Maison', rooms: 'Pièces', prefs: 'Réglages', lang: 'Langue', theme: 'Thème',
@@ -132,20 +162,35 @@ const D = {
     errTimeout: 'le thermomètre n’a pas répondu en 20 s — rapprochez-le ou vérifiez la pile',
     errConfig: 'Pas de réponse à la demande de réglages (55) : firmware autre que pvvx, ou thermomètre utilisé par une autre app',
     errMac: 'Le thermomètre n’a pas donné son adresse MAC', errLive: 'Le thermomètre n’a envoyé aucune valeur',
-    help: 'Mode d’emploi', done: 'OK',
-    helpHtml: `<h3>Sur ordinateur, dans Chrome</h3>
+    help: 'Mode d’emploi', done: 'OK', copied: 'Copié ✓',
+    helpHtml: `<h3>À quoi ça sert</h3>
+<p>Cette page montre la température et l’humidité chez vous — sur un jour, une semaine, un mois ou un an. Les thermomètres enregistrent seuls une mesure toutes les demi-heures ; la page les récupère en Bluetooth et les enregistre dans des fichiers sur votre ordinateur.</p>
+<h3>Première utilisation sur ordinateur</h3>
+<p>Il faut le navigateur <b>Google Chrome</b> : le Bluetooth ne marche pas dans Safari.</p>
 <ol>
-<li><b>Activez un drapeau, une seule fois :</b> <code>chrome://flags/#enable-web-bluetooth-new-permissions-backend</code> → Enabled, puis redémarrez Chrome. Sans lui, Chrome oublie les thermomètres au rechargement de la page et les redemande à chaque synchronisation.</li>
-<li><b>Choisissez un dossier de données.</b> iCloud Drive est idéal : les fichiers sont alors visibles aussi sur l’iPhone. Le dossier se change dans ce menu.</li>
-<li><b>Ajoutez un thermomètre :</b> « + Thermomètre » → choisissez-le dans la fenêtre de Chrome → soufflez dessus et appuyez sur « Actualiser ». Si l’humidité monte, c’est le vôtre et pas celui du voisin. Donnez un nom à la pièce.</li>
-<li><b>Synchronisez régulièrement,</b> par exemple une fois par semaine. Le thermomètre enregistre seul toutes les 30 minutes, mais sa mémoire est limitée : les anciennes valeurs finissent par être écrasées.</li>
+<li><b>Autorisez Chrome à se souvenir des thermomètres.</b> Sinon, il demandera à chaque fois à quel thermomètre se connecter. À faire une seule fois :
+<ol type="a">
+<li>Appuyez sur <button type="button" class="copy" data-copy="chrome://flags/#enable-web-bluetooth-new-permissions-backend">Copier l’adresse</button></li>
+<li>Ouvrez un nouvel onglet dans Chrome (⌘T sur Mac, Ctrl+T sur Windows), cliquez dans la barre d’adresse en haut, collez (⌘V ou Ctrl+V) et appuyez sur Entrée.</li>
+<li>La page des réglages avancés de Chrome s’ouvre, la bonne ligne est surlignée : « Use the new permissions backend for Web Bluetooth ». Dans la liste à droite, choisissez <b>Enabled</b>.</li>
+<li>Un bouton <b>Relaunch</b> (« Relancer ») apparaît en bas. Appuyez dessus — Chrome redémarre et garde vos onglets.</li>
+</ol></li>
+<li><b>Choisissez où garder les données.</b> La page demande un dossier. Le plus simple : créer un dossier dans iCloud Drive, par exemple « Thermomètres » — les données seront alors visibles aussi sur l’iPhone. Quand Chrome demande si la page peut modifier les fichiers du dossier, acceptez.</li>
+<li><b>Ajoutez un thermomètre.</b> Posez-le près de l’ordinateur et appuyez sur « + Thermomètre ». Chrome affiche les appareils à proximité — choisissez le vôtre et appuyez sur « Associer ». Soufflez ensuite sur le thermomètre et appuyez sur « Actualiser » : si l’humidité monte, c’est bien le vôtre et pas celui du voisin. Donnez-lui un nom, par exemple « Cuisine ».</li>
 </ol>
+<h3>Ensuite</h3>
+<p>Environ une fois par semaine, ouvrez la page et appuyez sur « Synchroniser ». La mémoire du thermomètre est petite : si vous attendez trop, les mesures les plus anciennes sont perdues.</p>
+<p>Après un redémarrage de Chrome, la page peut demander « Autoriser l’accès » au dossier — appuyez simplement sur ce bouton.</p>
 <h3>Sur iPhone</h3>
-<p>Safari ne gère pas le Bluetooth : ici, consultation seulement. Appuyez sur « Ouvrir les fichiers » et choisissez history.csv et devices.csv dans le dossier de données.</p>
-<h3>Graphique</h3>
-<p>Faites glisser sur le graphique pour zoomer — « Toute la période » revient en arrière. Pour comparer des pièces, touchez plusieurs noms au-dessus du graphique.</p>
-<h3>Thermomètre</h3>
-<p>« Réglages du thermomètre » ouvre la page du firmware pvvx : intervalles de mesure et d’annonce, unités, mise à jour du firmware.</p>`,
+<p>Sur le téléphone, on peut seulement consulter les graphiques. Appuyez sur « Ouvrir les fichiers », trouvez le dossier de données dans iCloud Drive et sélectionnez les deux fichiers : history.csv et devices.csv.</p>
+<h3>Lire le graphique</h3>
+<ul>
+<li>En haut, choisissez quoi afficher — température ou humidité — et sur quelle durée.</li>
+<li>Pour voir un passage de plus près, faites glisser le doigt dessus, ou la souris en gardant le bouton enfoncé. « Toute la période » revient à l’affichage complet.</li>
+<li>Pour comparer des pièces, touchez les noms de plusieurs pièces au-dessus du graphique.</li>
+</ul>
+<h3>« Réglages du thermomètre »</h3>
+<p>Cette ligne du menu ouvre le site de l’auteur du programme qui fonctionne à l’intérieur du thermomètre. On peut y changer, par exemple, la fréquence des mesures. Si tout fonctionne, inutile d’y aller.</p>`,
   },
 };
 export const LANGS = { ru: 'Русский', en: 'English', fr: 'Français' };

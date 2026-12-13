@@ -52,7 +52,9 @@ a.pill { text-decoration: none; }
 /* Help dialog */
 dialog.help { width: min(560px, calc(100vw - 32px)); max-height: min(720px, calc(100dvh - 32px)); overflow: auto; }
 .help h3 { margin: 18px 0 6px; font-size: 17px; }
-.help ol { margin: 0; padding-left: 22px; }
+.help ol, .help ul { margin: 0; padding-left: 22px; }
+.help ol ol { margin-top: 8px; }
+.help .copy { margin-left: 4px; padding: 3px 10px; border-radius: 999px; background: var(--hum); color: #fff; font-size: 14px; font-weight: 600; }
 .help li, .help #help-body p { margin: 0 0 8px; color: var(--text-2); font-size: 15px; line-height: 1.45; }
 .help b { color: var(--text); font-weight: 600; }
 .help code { font: 13px ui-monospace, Menlo, monospace; background: var(--fill); padding: 1px 5px; border-radius: 5px; word-break: break-all; color: var(--text); }
