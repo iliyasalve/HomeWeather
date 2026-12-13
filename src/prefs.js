@@ -37,6 +37,20 @@ const D = {
     help: 'Как пользоваться', done: 'Готово', more: 'Ещё {n}', copied: 'Скопировано ✓',
     helpHtml: `<h3>Что это</h3>
 <p>Страница показывает, какой дома была температура и влажность — за день, неделю, месяц или год. Термометры сами запоминают показания каждые полчаса, а страница забирает их по Bluetooth и сохраняет в файлы на вашем компьютере.</p>
+<h3>Какие термометры подходят</h3>
+<p>Сейчас страница работает только с одной моделью: <b>Xiaomi Mijia LYWSD03MMC</b> — маленький квадратный термометр с экраном. И только если в нём стоит бесплатная прошивка <b>pvvx</b> (её ещё называют ATC_MiThermometer): с заводской программой Xiaomi историю забрать нельзя. Термометр с прошивкой pvvx виден в списке Chrome под именем вида <b>ATC_A1B2C3</b>.</p>
+<p>Прошивка pvvx бывает и для других моделей (Qingping, Miaomiaoce и др.), но с этой страницей они пока не проверены и в список не попадут.</p>
+<h3>Как поставить прошивку pvvx</h3>
+<p>Делается один раз, по Bluetooth, без проводов и разборки. Займёт несколько минут.</p>
+<ol>
+<li>Вставьте в термометр свежую батарейку: если заряд ниже 40%, прошивка может сорваться.</li>
+<li>На компьютере в Chrome откройте <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">страницу прошивки</a> (это же пункт «Настроить термометр» в меню).</li>
+<li>Нажмите <b>Connect</b> и выберите в списке <b>LYWSD03MMC</b>.</li>
+<li>Если появится кнопка <b>Do Activation</b> — нажмите её.</li>
+<li>Нажмите кнопку <b>Custom Firmware</b> (с номером версии), затем <b>Start Flashing</b>. Держите термометр рядом и не закрывайте вкладку, пока не закончится.</li>
+<li>Термометр перезагрузится и будет называться <b>ATC_…</b>. Теперь его можно добавлять сюда.</li>
+</ol>
+<p>Если на 3–4 шаге ошибка, скорее всего у вас термометр выпуска 2025 года — для него первый раз нужна особая инструкция на <a href="https://github.com/pvvx/ATC_MiThermometer#readme" target="_blank" rel="noopener">сайте автора прошивки</a> (на английском).</p>
 <h3>Первый запуск на компьютере</h3>
 <p>Нужен браузер <b>Google Chrome</b>: в Safari Bluetooth не работает.</p>
 <ol>
@@ -101,6 +115,20 @@ const D = {
     help: 'How to use', done: 'Done', more: '{n} more', copied: 'Copied ✓',
     helpHtml: `<h3>What this is</h3>
 <p>This page shows what the temperature and humidity were at home — over a day, a week, a month or a year. The thermometers remember a reading every half hour on their own; the page collects them over Bluetooth and saves them to files on your computer.</p>
+<h3>Which thermometers work</h3>
+<p>Right now the page works with one model only: <b>Xiaomi Mijia LYWSD03MMC</b> — the small square thermometer with a display. And only with the free <b>pvvx</b> firmware installed (also called ATC_MiThermometer): Xiaomi’s factory software doesn’t let you download the history. With pvvx firmware the thermometer shows up in Chrome’s list with a name like <b>ATC_A1B2C3</b>.</p>
+<p>pvvx firmware exists for other models too (Qingping, Miaomiaoce and more), but they haven’t been tested with this page yet and won’t appear in the list.</p>
+<h3>How to install the pvvx firmware</h3>
+<p>You do it once, over Bluetooth — no wires, no opening the case. It takes a few minutes.</p>
+<ol>
+<li>Put a fresh battery in the thermometer: below 40% the update can fail.</li>
+<li>On the computer, open the <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">firmware page</a> in Chrome (it’s also “Thermometer settings” in the menu).</li>
+<li>Press <b>Connect</b> and pick <b>LYWSD03MMC</b> in the list.</li>
+<li>If a <b>Do Activation</b> button appears, press it.</li>
+<li>Press the <b>Custom Firmware</b> button (with a version number), then <b>Start Flashing</b>. Keep the thermometer close and don’t close the tab until it’s done.</li>
+<li>The thermometer restarts and is now called <b>ATC_…</b>. You can add it here.</li>
+</ol>
+<p>If step 3 or 4 fails, you probably have a thermometer made in 2025 — the first update needs special steps described on the <a href="https://github.com/pvvx/ATC_MiThermometer#readme" target="_blank" rel="noopener">firmware author’s site</a>.</p>
 <h3>First time on a computer</h3>
 <p>You need <b>Google Chrome</b>: Bluetooth doesn’t work in Safari.</p>
 <ol>
@@ -165,6 +193,20 @@ const D = {
     help: 'Mode d’emploi', done: 'OK', more: '{n} de plus', copied: 'Copié ✓',
     helpHtml: `<h3>À quoi ça sert</h3>
 <p>Cette page montre la température et l’humidité chez vous — sur un jour, une semaine, un mois ou un an. Les thermomètres enregistrent seuls une mesure toutes les demi-heures ; la page les récupère en Bluetooth et les enregistre dans des fichiers sur votre ordinateur.</p>
+<h3>Quels thermomètres conviennent</h3>
+<p>Pour l’instant, la page ne fonctionne qu’avec un modèle : <b>Xiaomi Mijia LYWSD03MMC</b> — le petit thermomètre carré avec écran. Et seulement s’il a le firmware gratuit <b>pvvx</b> (appelé aussi ATC_MiThermometer) : le logiciel d’origine de Xiaomi ne permet pas de récupérer l’historique. Avec pvvx, le thermomètre apparaît dans la liste de Chrome sous un nom du type <b>ATC_A1B2C3</b>.</p>
+<p>Le firmware pvvx existe aussi pour d’autres modèles (Qingping, Miaomiaoce, etc.), mais ils n’ont pas encore été testés avec cette page et n’apparaîtront pas dans la liste.</p>
+<h3>Installer le firmware pvvx</h3>
+<p>À faire une seule fois, en Bluetooth — sans fil ni démontage. Comptez quelques minutes.</p>
+<ol>
+<li>Mettez une pile neuve dans le thermomètre : en dessous de 40 %, la mise à jour peut échouer.</li>
+<li>Sur l’ordinateur, ouvrez la <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">page du firmware</a> dans Chrome (c’est aussi « Réglages du thermomètre » dans le menu).</li>
+<li>Appuyez sur <b>Connect</b> et choisissez <b>LYWSD03MMC</b> dans la liste.</li>
+<li>Si un bouton <b>Do Activation</b> apparaît, appuyez dessus.</li>
+<li>Appuyez sur le bouton <b>Custom Firmware</b> (avec un numéro de version), puis sur <b>Start Flashing</b>. Gardez le thermomètre à proximité et ne fermez pas l’onglet avant la fin.</li>
+<li>Le thermomètre redémarre et s’appelle désormais <b>ATC_…</b>. Vous pouvez l’ajouter ici.</li>
+</ol>
+<p>Si l’étape 3 ou 4 échoue, votre thermomètre date probablement de 2025 — la première mise à jour demande alors une procédure particulière, décrite sur le <a href="https://github.com/pvvx/ATC_MiThermometer#readme" target="_blank" rel="noopener">site de l’auteur du firmware</a> (en anglais).</p>
 <h3>Première utilisation sur ordinateur</h3>
 <p>Il faut le navigateur <b>Google Chrome</b> : le Bluetooth ne marche pas dans Safari.</p>
 <ol>

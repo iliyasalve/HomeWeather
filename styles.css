@@ -152,3 +152,4 @@ dialog input { width: 100%; margin-top: 4px; padding: 10px 12px; border-radius: 
   .chart { height: 260px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.help #help-body a { color: var(--hum); text-decoration: none; }
