@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дом</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"
+  integrity="sha384-pPi0zxBAoDu6+JXW/C68UZLvBUUtU+7zonhif43rqj7pxsGyqyqzcian2Rj37Rss"
+  crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <div>
+      <h1>Дом</h1>
+      <p class="sub" id="status" role="status"></p>
+    </div>
+    <div class="actions">
+      <!-- Chrome on a computer: Bluetooth + folder. Elsewhere: open the CSV files. -->
+      <button class="pill" id="sync" type="button" hidden>Синхронизировать</button>
+      <label class="pill" id="open" hidden>Открыть файлы<input type="file" id="files" accept=".csv,text/csv" multiple hidden></label>
+    </div>
+  </header>
+
+  <section class="empty" id="empty" hidden>
+    <h2 id="empty-title"></h2>
+    <p id="empty-text"></p>
+    <button class="pill primary" id="empty-action" type="button"></button>
+  </section>
+
+  <section class="rooms" id="rooms" aria-label="Комнаты"></section>
+
+  <section class="detail" id="detail" aria-live="polite" hidden>
+    <div class="detail-head">
+      <button class="back" id="back" type="button">‹ Дом</button>
+      <h2 id="d-name"></h2>
+      <span></span>
+    </div>
+    <div class="seg" role="tablist" id="metric" aria-label="Показатель">
+      <button role="tab" data-m="tempC" aria-selected="true">Температура</button>
+      <button role="tab" data-m="humidity" aria-selected="false">Влажность</button>
+    </div>
+    <div class="pick" id="pick" aria-label="Комнаты на графике"></div>
+    <div class="now" id="now"><span class="big" id="d-now"></span><div class="stats" id="d-stats"></div></div>
+    <div class="seg" role="tablist" id="period" aria-label="Период">
+      <button role="tab" data-p="day" aria-selected="true">Сутки</button>
+      <button role="tab" data-p="week" aria-selected="false">Неделя</button>
+      <button role="tab" data-p="month" aria-selected="false">Месяц</button>
+      <button role="tab" data-p="year" aria-selected="false">Год</button>
+      <button role="tab" data-p="all" aria-selected="false">Всё</button>
+    </div>
+    <div class="chart" id="chart"></div>
+    <div class="chart-foot"><span>Проведите по графику, чтобы приблизить участок</span><button class="reset" id="reset" type="button">Весь период</button></div>
+  </section>
+</div>
+
+<dialog id="add-dlg" aria-labelledby="add-title">
+  <h2 id="add-title">Новый термометр</h2>
+  <p id="add-text">Подключаюсь…</p>
+  <div class="live" id="add-live" hidden><span class="t" id="add-t"></span><span class="h" id="add-h"></span></div>
+  <div class="delta" id="add-delta"></div>
+  <div id="add-form" hidden>
+    <label for="add-name">Название комнаты</label>
+    <input id="add-name" maxlength="30" autocomplete="off" placeholder="Например, Кухня">
+  </div>
+  <div class="dlg-actions">
+    <button class="pill" id="add-cancel" type="button">Отмена</button>
+    <button class="pill" id="add-refresh" type="button" hidden>Обновить</button>
+    <button class="pill primary" id="add-ok" type="button" hidden disabled>Это мой, добавить</button>
+  </div>
+</dialog>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
