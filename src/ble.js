@@ -3,6 +3,7 @@ import { SERVICE, CHAR, cmdGetConfig, cmdGetMac, cmdGetMemo, cmdGetLive, cmdSetT
 
 const RECORD_MS = 30 * 60e3;
 const IDLE_MS = 20e3; // no notification this long → give up, keep what we have
+const CONNECT_MS = 20e3; // a healthy connect takes ~1–6 s; beyond this the link is stuck
 const SETTLE_MS = 1500; // GraphMemo waits this long after subscribing; macOS drops replies sent sooner
 
 /** Optional raw-packet logger for debugging: set to (hex: string) => void. */
@@ -24,7 +25,13 @@ async function step(name, fn) {
 }
 
 async function open(device) {
-  const server = await step('connect', () => device.gatt.connect());
+  const server = await step('connect', () => Promise.race([
+    device.gatt.connect(),
+    new Promise((_, reject) => setTimeout(() => {
+      device.gatt.disconnect();
+      reject(new Error('термометр не ответил за 20 с — поднесите ближе или проверьте батарейку'));
+    }, CONNECT_MS)),
+  ]));
   const svc = await step('service 0x1F10', () => server.getPrimaryService(SERVICE));
   const ch = await step('characteristic 0x1F1F', () => svc.getCharacteristic(CHAR));
   const queue = [];
