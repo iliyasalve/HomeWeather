@@ -107,7 +107,7 @@ function renderRooms() {
     const low = lowBattery(state.history, d.device);
     const meta = !l ? t('noData') : low ? t('lowBattery') : ago(l.ts);
     return `<button class="room" type="button" data-dev="${esc(d.device)}" aria-current="${state.chosen.includes(d.device)}">
-      <span class="name">${esc(d.label)}</span>
+      <span class="name" title="${esc(d.label)}">${esc(d.label)}</span>
       <span class="t">${valueText(l, 'tempC')}</span>
       <span class="h">${l ? DROP + ' ' + Math.round(l.humidity) + ' %' : '&nbsp;'}</span>
       <span class="meta${low ? ' warn' : ''}">${meta}</span>
@@ -127,12 +127,16 @@ function renderDetail() {
   const multi = chosen.length > 1, d = metric === 'tempC' ? 1 : 0, u = UNIT[metric].trim();
   $('d-name').textContent = multi ? t('compare') : labelOf(chosen[0]);
 
-  $('pick').innerHTML = state.devices.map((x) => {
+  const chip = (x, attr) => {
     const on = chosen.includes(x.device);
-    return `<button type="button" data-room="${esc(x.device)}" aria-pressed="${on}">
-      <span class="dot" style="${on && multi ? `background:${roomColor(x.device)}` : ''}"></span>${esc(x.label)}
+    return `<button type="button" data-room="${esc(x.device)}" ${attr}="${on}" title="${esc(x.label)}">
+      <span class="dot" style="${on && multi ? `background:${roomColor(x.device)}` : ''}"></span><span class="name">${esc(x.label)}</span>
       <span class="v">${valueText(state.latest.get(x.device), metric)}</span></button>`;
-  }).join('');
+  };
+  $('pick').innerHTML = state.devices.map((x) => chip(x, 'aria-pressed')).join('')
+    + '<button type="button" class="more" id="pick-more" popovertarget="pick-menu" hidden></button>';
+  $('pick-menu').innerHTML = state.devices.map((x) => chip(x, 'aria-checked')).join('');
+  fitPick();
 
   const now = new Date();
   const per = chosen.map((id) => ({ id, data: series(state.history, id, period, now, metric) }));
@@ -162,13 +166,33 @@ $('rooms').addEventListener('click', (e) => {
   $('detail').classList.add('open');
 });
 $('back').onclick = () => $('detail').classList.remove('open');
-$('pick').addEventListener('click', (e) => {
+function toggleRoom(e) {
   const b = e.target.closest('[data-room]'); if (!b) return;
   const id = b.dataset.room;
   if (state.chosen.includes(id)) { if (state.chosen.length > 1) state.chosen = state.chosen.filter((x) => x !== id); }
   else state.chosen = [...state.chosen, id];
   renderRooms(); renderDetail();
-});
+}
+$('pick').addEventListener('click', toggleRoom);
+$('pick-menu').addEventListener('click', toggleRoom); // menu stays open: several rooms can be ticked in a row
+
+// Room chips stay on one line; those that don't fit move into the «More N» menu.
+function fitPick() {
+  const box = $('pick'), more = $('pick-more'), chips = [...box.querySelectorAll('[data-room]')];
+  for (const c of chips) c.hidden = false;
+  more.hidden = true;
+  let n = 0;
+  while (box.scrollWidth > box.clientWidth && n < chips.length - 1) {
+    chips[chips.length - 1 - n++].hidden = true;
+    more.hidden = false;
+    more.textContent = t('more', { n });
+  }
+  const rest = new Set(chips.slice(chips.length - n).map((c) => c.dataset.room));
+  for (const m of $('pick-menu').children) m.hidden = !rest.has(m.dataset.room);
+  more.classList.toggle('on', [...rest].some((id) => state.chosen.includes(id)));
+  if (!n && $('pick-menu').matches(':popover-open')) $('pick-menu').hidePopover();
+}
+new ResizeObserver(fitPick).observe($('pick'));
 function tabs(id, apply) {
   $(id).addEventListener('click', (e) => {
     const b = e.target.closest('[role=tab]'); if (!b) return;
@@ -193,12 +217,16 @@ $('theme-seg').addEventListener('click', (e) => {
   const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return;
   setTheme(v, rerender); markPrefs();
 });
-$('prefs').addEventListener('beforetoggle', (e) => { // open under the settings button
-  if (e.newState !== 'open') return;
-  const r = document.querySelector('[popovertarget=prefs]').getBoundingClientRect();
-  const w = Math.min(300, innerWidth - 16); // same as the CSS width
-  Object.assign($('prefs').style, { top: r.bottom + 8 + 'px', left: Math.max(8, Math.min(r.right, innerWidth - 8) - w) + 'px' });
-});
+// Popovers open under the button that opened them, kept inside the window. w = the CSS width.
+function placeUnder(pop, w) {
+  pop.addEventListener('beforetoggle', (e) => {
+    if (e.newState !== 'open') return;
+    const r = document.querySelector(`[popovertarget=${pop.id}]`).getBoundingClientRect(), ww = Math.min(w, innerWidth - 16);
+    Object.assign(pop.style, { top: r.bottom + 8 + 'px', left: Math.max(8, Math.min(r.right, innerWidth - 8) - ww) + 'px' });
+  });
+}
+placeUnder($('prefs'), 300);
+placeUnder($('pick-menu'), 260);
 $('help').onclick = () => {
   $('prefs').hidePopover();
   $('help-body').innerHTML = t('helpHtml'); // our own text from prefs.js, not user data

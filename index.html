@@ -44,6 +44,7 @@
       <button role="tab" data-m="humidity" aria-selected="false" data-i18n="hum"></button>
     </div>
     <div class="pick" id="pick" data-i18n-aria="pickAria"></div>
+    <div class="menu" id="pick-menu" popover></div>
     <div class="now" id="now"><span class="big" id="d-now"></span><div class="stats" id="d-stats"></div></div>
     <div class="seg" role="tablist" id="period" data-i18n-aria="period">
       <button role="tab" data-p="day" aria-selected="true" data-i18n="day"></button>
@@ -64,7 +65,7 @@
   <div class="delta" id="add-delta"></div>
   <div id="add-form" hidden>
     <label for="add-name" data-i18n="roomName"></label>
-    <input id="add-name" maxlength="30" autocomplete="off" data-i18n-ph="roomPh">
+    <input id="add-name" maxlength="20" autocomplete="off" data-i18n-ph="roomPh">
   </div>
   <div class="dlg-actions">
     <button class="pill" id="add-cancel" type="button" data-i18n="cancel"></button>

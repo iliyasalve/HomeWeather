@@ -34,7 +34,7 @@ const D = {
     errTimeout: 'термометр не ответил за 20 с — поднесите ближе или проверьте батарейку',
     errConfig: 'Нет ответа на запрос настроек (55): прошивка не pvvx или термометр занят другим приложением',
     errMac: 'Термометр не сообщил MAC', errLive: 'Термометр не прислал показания',
-    help: 'Как пользоваться', done: 'Готово', copied: 'Скопировано ✓',
+    help: 'Как пользоваться', done: 'Готово', more: 'Ещё {n}', copied: 'Скопировано ✓',
     helpHtml: `<h3>Что это</h3>
 <p>Страница показывает, какой дома была температура и влажность — за день, неделю, месяц или год. Термометры сами запоминают показания каждые полчаса, а страница забирает их по Bluetooth и сохраняет в файлы на вашем компьютере.</p>
 <h3>Первый запуск на компьютере</h3>
@@ -98,7 +98,7 @@ const D = {
     errTimeout: 'the thermometer did not answer within 20 s — bring it closer or check the battery',
     errConfig: 'No answer to the settings request (55): not pvvx firmware, or another app is using the thermometer',
     errMac: 'The thermometer did not report its MAC', errLive: 'The thermometer sent no readings',
-    help: 'How to use', done: 'Done', copied: 'Copied ✓',
+    help: 'How to use', done: 'Done', more: '{n} more', copied: 'Copied ✓',
     helpHtml: `<h3>What this is</h3>
 <p>This page shows what the temperature and humidity were at home — over a day, a week, a month or a year. The thermometers remember a reading every half hour on their own; the page collects them over Bluetooth and saves them to files on your computer.</p>
 <h3>First time on a computer</h3>
@@ -162,7 +162,7 @@ const D = {
     errTimeout: 'le thermomètre n’a pas répondu en 20 s — rapprochez-le ou vérifiez la pile',
     errConfig: 'Pas de réponse à la demande de réglages (55) : firmware autre que pvvx, ou thermomètre utilisé par une autre app',
     errMac: 'Le thermomètre n’a pas donné son adresse MAC', errLive: 'Le thermomètre n’a envoyé aucune valeur',
-    help: 'Mode d’emploi', done: 'OK', copied: 'Copié ✓',
+    help: 'Mode d’emploi', done: 'OK', more: '{n} de plus', copied: 'Copié ✓',
     helpHtml: `<h3>À quoi ça sert</h3>
 <p>Cette page montre la température et l’humidité chez vous — sur un jour, une semaine, un mois ou un an. Les thermomètres enregistrent seuls une mesure toutes les demi-heures ; la page les récupère en Bluetooth et les enregistre dans des fichiers sur votre ordinateur.</p>
 <h3>Première utilisation sur ordinateur</h3>
