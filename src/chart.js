@@ -59,6 +59,7 @@ export function createDetailChart(el, onZoom) {
       const empty = lines.every((l) => !l.data.some((p) => p[1] !== null));
       chart.setOption({
         animationDuration: 300,
+        animationDurationUpdate: 0, // morphing between periods with different point counts looks chaotic
         grid: { left: 40, right: 8, top: 12, bottom: 24 },
         dataZoom: [{ type: 'inside', xAxisIndex: [0], filterMode: 'none', zoomOnMouseWheel: false, moveOnMouseWheel: false, moveOnMouseMove: false }],
         title: { show: empty, text: 'Нет данных за этот период', left: 'center', top: 'middle', textStyle: { color: css('--text-2'), fontSize: 14, fontWeight: 500 } },
