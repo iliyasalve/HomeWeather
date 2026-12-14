@@ -42,7 +42,7 @@ function ago(ts) {
 }
 function dataStatus() {
   const newest = [...state.latest.values()].map((r) => r.ts).sort().at(-1);
-  if (!newest) return status(state.devices.length ? t('noDataYet') : '');
+  if (!newest) return status(state.devices.length ? t(FULL ? 'noDataYet' : 'openHistory') : '');
   const d = new Date(newest);
   const today = d.toDateString() === new Date().toDateString();
   status(t('dataAt', { time: `${today ? '' : d.toLocaleDateString(lang, { day: 'numeric', month: 'short' }) + ', '}${d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}` }));
@@ -401,9 +401,13 @@ $('sync').onclick = async () => {
 async function start() {
   if (!FULL) {
     $('open').hidden = false;
+    // Files may be picked one at a time: a new pick replaces only the file it contains.
+    let picked = { history: '', devices: '' };
     $('files').onchange = async (e) => {
-      const { history, devices } = await st.readPicked(e.target.files);
-      setData(history, devices);
+      const p = await st.readPicked(e.target.files);
+      picked = { history: p.history || picked.history, devices: p.devices || picked.devices };
+      e.target.value = ''; // picking the same file again still fires «change»
+      setData(picked.history, picked.devices);
     };
     return render();
   }
