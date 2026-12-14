@@ -48,3 +48,14 @@ test('devices with comma and quote in label round-trip', () => {
   assert.deepEqual(c.parseDevices(text), list);
   assert.deepEqual(c.parseDevices(''), []);
 });
+
+test('mergeFiles adds only new history rows and new devices, keeps local labels', () => {
+  const H = c.HISTORY_HEADER + '\n';
+  const out = c.mergeFiles(
+    { history: H + 'ATC_A,2026-12-13T10:00:00Z,20,50,2900\n', devices: c.DEVICES_HEADER + '\nATC_A,Кухня,2026-12-01T00:00:00Z\n' },
+    { history: H + 'ATC_A,2026-12-13T10:00:00Z,20,50,2900\nATC_B,2026-12-13T09:00:00Z,18,40,2800\n',
+      devices: c.DEVICES_HEADER + '\nATC_A,Old name,2026-11-01T00:00:00Z\nATC_B,Окно,2026-12-02T00:00:00Z\n' });
+  assert.deepEqual(c.parseHistory(out.history).map((r) => r.device + r.ts),
+    ['ATC_B2026-12-13T09:00:00Z', 'ATC_A2026-12-13T10:00:00Z']);
+  assert.deepEqual(c.parseDevices(out.devices).map((d) => d.label), ['Кухня', 'Окно']);
+});

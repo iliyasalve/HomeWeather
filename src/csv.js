@@ -64,3 +64,17 @@ export function parseDevices(text) {
 
 export const devicesToCsv = (list) =>
   DEVICES_HEADER + '\n' + list.map((d) => `${d.device},${quote(d.label)},${d.addedUtc}\n`).join('');
+
+/**
+ * Combine CSV files picked by the user with the ones already stored (no folder access, e.g. Android):
+ * history gets only rows it doesn't have; devices gets only thermometers it doesn't know (local names win).
+ */
+export function mergeFiles(stored, picked) {
+  const history = parseHistory(stored.history);
+  const devices = parseDevices(stored.devices);
+  const all = [...history, ...newRows(history, parseHistory(picked.history))]
+    .sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0));
+  const known = new Set(devices.map((d) => d.device));
+  const extra = parseDevices(picked.devices).filter((d) => !known.has(d.device));
+  return { history: HISTORY_HEADER + '\n' + toCsvLines(all), devices: devicesToCsv([...devices, ...extra]) };
+}

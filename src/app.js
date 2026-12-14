@@ -14,7 +14,7 @@ const fmt = num;
 const isoNow = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 // Chrome on a computer can talk Bluetooth and write the folder; anything else only views CSV files.
-const FULL = !!navigator.bluetooth && st.canUseFolder();
+const FULL = !!navigator.bluetooth; // sync needs only Bluetooth: files go to a folder, or into the browser (storage.js)
 const DEBUG = new URLSearchParams(location.search).has('debug');
 const UNIT = { tempC: '°', humidity: ' %' };
 
@@ -74,7 +74,8 @@ function setData(historyText, devicesText) {
   render();
 }
 async function loadFolder() {
-  $('folder').hidden = false;
+  $('folder').hidden = st.inBrowser;
+  $('import').hidden = $('save').hidden = !st.inBrowser;
   $('folder-name').textContent = st.folderName();
   setData(await st.readFile('history.csv'), await st.readFile('devices.csv'));
 }
@@ -82,6 +83,17 @@ async function chooseFolder() {
   try { await st.pickFolder(); await loadFolder(); } catch (e) { if (e.name !== 'AbortError') status(e.message, true); }
 }
 $('folder').onclick = chooseFolder;
+// No folder access (Android): bring files in (merged, nothing lost) and take them out as downloads.
+$('import-files').onchange = async (e) => {
+  const merged = csv.mergeFiles({ history: await st.readFile('history.csv'), devices: await st.readFile('devices.csv') },
+    await st.readPicked(e.target.files));
+  e.target.value = '';
+  await st.writeFile('history.csv', merged.history);
+  await st.writeFile('devices.csv', merged.devices);
+  $('prefs').hidePopover();
+  await loadFolder();
+};
+$('save').onclick = async () => { await st.download('history.csv'); await st.download('devices.csv'); };
 
 // ---------- render ----------
 const labelOf = (id) => state.devices.find((d) => d.device === id)?.label ?? id;
