@@ -153,3 +153,4 @@ dialog input { width: 100%; margin-top: 4px; padding: 10px 12px; border-radius: 
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .help #help-body a { color: var(--hum); text-decoration: none; }
+dialog:focus { outline: none; } /* dialog takes focus on open so no link gets a ring */
