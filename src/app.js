@@ -18,6 +18,7 @@ const FULL = !!navigator.bluetooth && st.canUseFolder();
 const DEBUG = new URLSearchParams(location.search).has('debug');
 const UNIT = { tempC: '°', humidity: ' %' };
 
+let picked = { history: '', devices: '' }; // view-only mode: the CSV files opened so far
 const state = {
   devices: [], // [{device, label, addedUtc}]
   history: [], // [{device, ts, tempC, humidity, batteryMv}]
@@ -42,7 +43,7 @@ function ago(ts) {
 }
 function dataStatus() {
   const newest = [...state.latest.values()].map((r) => r.ts).sort().at(-1);
-  if (!newest) return status(state.devices.length ? t(FULL ? 'noDataYet' : 'openHistory') : '');
+  if (!newest) return status(state.devices.length ? t('noDataYet') : '');
   const d = new Date(newest);
   const today = d.toDateString() === new Date().toDateString();
   status(t('dataAt', { time: `${today ? '' : d.toLocaleDateString(lang, { day: 'numeric', month: 'short' }) + ', '}${d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}` }));
@@ -56,8 +57,11 @@ const ICONS = {
   lock: '<path d="M5 13a3 3 0 0 1 3-3h10l4 4h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><rect x="18" y="24" width="12" height="9" rx="2"/><path d="M20.5 24v-2.5a3.5 3.5 0 0 1 7 0V24"/>',
   files: '<path d="M13 5h15l9 9v26a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/><path d="M28 5v9h9M17 24h14M17 30h14M17 36h9"/>',
 };
-function empty(title, text, action, onAction, icon) {
+function empty(title, text, action, onAction, icon, files = null) {
   $('empty').hidden = !title;
+  $('empty-files').hidden = !files;
+  if (files) $('empty-files').innerHTML = files.map(([name, what, ok]) =>
+    `<li class="${ok ? 'ok' : ''}"><b>${name}</b><span>${esc(what)}</span></li>`).join('');
   $('rooms').hidden = $('detail').hidden = !!title;
   if (FULL) $('sync').hidden = !!title; // nothing to sync until there is a folder and a thermometer
   if (!title) return;
@@ -99,6 +103,12 @@ const valueText = (row, metric) => (!row ? '—' : metric === 'tempC' ? fmt(row.
 
 function render() {
   dataStatus();
+  if (!FULL && !(picked.history && picked.devices)) { // view-only: wait for both files, show which one is missing
+    $('open').hidden = true;
+    status('');
+    return empty(t('noThermTitle'), t('noThermText'), t('open'), () => $('files').click(), 'files',
+      [['devices.csv', t('fileDevices'), !!picked.devices], ['history.csv', t('fileHistory'), !!picked.history]]);
+  }
   if (!FULL) $('open').hidden = !state.devices.length; // the empty state has its own «Open files» button
   if (!state.devices.length) {
     return FULL
@@ -402,7 +412,6 @@ async function start() {
   if (!FULL) {
     $('open').hidden = false;
     // Files may be picked one at a time: a new pick replaces only the file it contains.
-    let picked = { history: '', devices: '' };
     $('files').onchange = async (e) => {
       const p = await st.readPicked(e.target.files);
       picked = { history: p.history || picked.history, devices: p.devices || picked.devices };
