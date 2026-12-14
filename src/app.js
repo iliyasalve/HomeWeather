@@ -15,6 +15,7 @@ const isoNow = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 // Chrome on a computer can talk Bluetooth and write the folder; anything else only views CSV files.
 const FULL = !!navigator.bluetooth && st.canUseFolder();
+const DEBUG = new URLSearchParams(location.search).has('debug');
 const UNIT = { tempC: '°', humidity: ' %' };
 
 const state = {
@@ -322,6 +323,9 @@ let syncing = false;
 $('sync').onclick = async () => {
   if (syncing || !state.devices.length) return; // one at a time: parallel connects to one device stall
   syncing = true;
+  // ?debug in the address: show how long each Bluetooth step took, to find where sync time goes
+  const steps = [], t0 = performance.now();
+  if (DEBUG) ble.setDebug((line) => { if (line.startsWith('→')) steps.push(line.slice(2)); console.log(line); });
   $('sync').disabled = true;
   const results = [];
   try {
@@ -348,8 +352,11 @@ $('sync').onclick = async () => {
       } catch { /* device out of range or busy: reported below as not synced */ }
     }
     const missed = state.devices.filter((d) => !done.has(d.device)).map((d) => d.label);
+    const tLoad = performance.now();
     await loadFolder();
+    if (DEBUG) steps.push(`reload files: ${Math.round(performance.now() - tLoad)} ms`, `TOTAL ${Math.round(performance.now() - t0)} ms`);
     status([...results, ...missed.map((l) => t('notFound', { label: l }))].join(', ') || t('nothing'), missed.length > 0);
+    if (DEBUG) status($('status').textContent + ' — ' + steps.join(' · '));
   } catch (e) {
     if (e.name === 'NotFoundError') dataStatus(); // chooser cancelled
     else status(t('syncFailed', { msg: e.message }), true);

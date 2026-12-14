@@ -138,7 +138,9 @@ export async function syncDevice(device, isMine, sinceFor, onProgress = () => {}
     await s.send(cmdSetTime(new Date())); // no need to wait for the echo (GraphMemo doesn't either)
     // Ask for the whole memory; readNewRecords stops at the first record we already have.
     await s.send(cmdGetMemo(0xffff));
+    const t0 = performance.now();
     rows = await readNewRecords(s.next, s.id, sinceTs, onProgress);
+    debug?.(`→ history: ${rows.length} records, ${Math.round(performance.now() - t0)} ms`);
   } catch (e) {
     if (!rows.length) throw e;
   } finally {
