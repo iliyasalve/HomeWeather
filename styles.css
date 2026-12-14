@@ -92,6 +92,14 @@ dialog.help { width: min(560px, calc(100vw - 32px)); max-height: min(720px, calc
 .empty h2 { margin: 0 0 6px; font-size: 22px; font-weight: 700; }
 .empty p { margin: 0 0 20px; color: var(--text-2); font-size: 15px; line-height: 1.4; }
 @media (min-width: 761px) and (min-height: 560px) { .empty { min-height: 0; } }
+/* Which of the two CSV files are already open (view-only mode). */
+.files { list-style: none; margin: -4px 0 22px; padding: 4px 14px; background: var(--card); border-radius: 12px; text-align: left; min-width: 260px; }
+.files li { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 15px; }
+.files li + li { border-top: 0.5px solid var(--sep); }
+.files li::before { content: ''; flex: none; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; border: 1.7px solid var(--text-2); opacity: .5; }
+.files li.ok::before { content: '✓'; border: 0; opacity: 1; background: var(--c3); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+.files b { font-weight: 600; }
+.files span { color: var(--text-2); margin-left: auto; padding-left: 16px; text-align: right; }
 
 /* Detail */
 .detail { background: var(--card); border-radius: 24px; padding: 18px 18px 14px; position: sticky; top: 16px; }
