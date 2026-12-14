@@ -311,7 +311,7 @@ function startAdd() {
     $('add-name').focus();
   }).catch((e) => {
     if (e.name === 'NotFoundError') { dlg.close(); return; } // chooser cancelled
-    $('add-text').textContent = t('connectFailed', { msg: e.message });
+    $('add-text').textContent = t('connectFailed', { msg: e.message }) + ' ' + t('busyHint');
   });
 }
 function showLive(l) {
@@ -398,7 +398,7 @@ $('sync').onclick = async () => {
     const tLoad = performance.now();
     await loadFolder();
     if (DEBUG) steps.push(`reload files: ${Math.round(performance.now() - tLoad)} ms`, `TOTAL ${Math.round(performance.now() - t0)} ms`);
-    status([...results, ...missed.map((l) => t('notFound', { label: l }))].join(', ') || t('nothing'), missed.length > 0);
+    status(([...results, ...missed.map((l) => t('notFound', { label: l }))].join(', ') || t('nothing')) + (missed.length ? '. ' + t('busyHint') : ''), missed.length > 0);
     if (DEBUG) status($('status').textContent + ' — ' + steps.join(' · '));
   } catch (e) {
     if (e.name === 'NotFoundError') dataStatus(); // chooser cancelled
