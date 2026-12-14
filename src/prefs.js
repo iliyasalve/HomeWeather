@@ -34,9 +34,17 @@ const D = {
     errTimeout: 'термометр не ответил за 20 с — поднесите ближе или проверьте батарейку',
     errConfig: 'Нет ответа на запрос настроек (55): прошивка не pvvx или термометр занят другим приложением',
     errMac: 'Термометр не сообщил MAC', errLive: 'Термометр не прислал показания',
+    about: 'О программе', aboutHtml: `<p><b>HomeWeather</b>, версия {v}.</p>
+<h3>Ваши данные</h3>
+<p>Страница работает целиком на вашем компьютере. Показания термометров хранятся только в выбранной вами папке и никуда не отправляются: у страницы нет своего сервера и нет аналитики.</p>
+<h3>Спасибо</h3>
+<ul>
+<li><a href="https://github.com/pvvx/ATC_MiThermometer" target="_blank" rel="noopener">pvvx</a> — свободная прошивка для термометров. Без неё страница не смогла бы скачивать историю.</li>
+<li><a href="https://echarts.apache.org" target="_blank" rel="noopener">Apache ECharts</a> — графики.</li>
+</ul>`,
     help: 'Как пользоваться', done: 'Готово', more: 'Ещё {n}', copied: 'Скопировано ✓',
     helpHtml: `<h3>Что это</h3>
-<p>Страница показывает, какой дома была температура и влажность — за день, неделю, месяц или год. Термометры сами запоминают показания каждые полчаса, а страница забирает их по Bluetooth и сохраняет в файлы на вашем компьютере.</p>
+<p>Страница показывает, какой дома была температура и влажность — за день, неделю, месяц или год. Термометры сами запоминают показания по расписанию (обычно раз в полчаса), а страница забирает их по Bluetooth и сохраняет в файлы на вашем компьютере. Никуда больше данные не отправляются.</p>
 <h3>Какие термометры подходят</h3>
 <p>Сейчас страница работает только с одной моделью: <b>Xiaomi Mijia LYWSD03MMC</b> — маленький квадратный термометр с экраном. И только если в нём стоит бесплатная прошивка <b>pvvx</b> (её ещё называют ATC_MiThermometer): с заводской программой Xiaomi историю забрать нельзя. Термометр с прошивкой pvvx виден в списке Chrome под именем вида <b>ATC_A1B2C3</b>.</p>
 <p>Прошивка pvvx бывает и для других моделей (Qingping, Miaomiaoce и др.), но с этой страницей они пока не проверены и в список не попадут.</p>
@@ -112,9 +120,17 @@ const D = {
     errTimeout: 'the thermometer did not answer within 20 s — bring it closer or check the battery',
     errConfig: 'No answer to the settings request (55): not pvvx firmware, or another app is using the thermometer',
     errMac: 'The thermometer did not report its MAC', errLive: 'The thermometer sent no readings',
+    about: 'About', aboutHtml: `<p><b>HomeWeather</b>, version {v}.</p>
+<h3>Your data</h3>
+<p>The page runs entirely on your computer. Thermometer readings are kept only in the folder you chose and are never sent anywhere: the page has no server of its own and no analytics.</p>
+<h3>Thanks</h3>
+<ul>
+<li><a href="https://github.com/pvvx/ATC_MiThermometer" target="_blank" rel="noopener">pvvx</a> — free firmware for the thermometers. Without it the page couldn’t download the history.</li>
+<li><a href="https://echarts.apache.org" target="_blank" rel="noopener">Apache ECharts</a> — charts.</li>
+</ul>`,
     help: 'How to use', done: 'Done', more: '{n} more', copied: 'Copied ✓',
     helpHtml: `<h3>What this is</h3>
-<p>This page shows what the temperature and humidity were at home — over a day, a week, a month or a year. The thermometers remember a reading every half hour on their own; the page collects them over Bluetooth and saves them to files on your computer.</p>
+<p>This page shows what the temperature and humidity were at home — over a day, a week, a month or a year. The thermometers record readings on their own on a schedule (usually every half hour); the page collects them over Bluetooth and saves them to files on your computer. The data goes nowhere else.</p>
 <h3>Which thermometers work</h3>
 <p>Right now the page works with one model only: <b>Xiaomi Mijia LYWSD03MMC</b> — the small square thermometer with a display. And only with the free <b>pvvx</b> firmware installed (also called ATC_MiThermometer): Xiaomi’s factory software doesn’t let you download the history. With pvvx firmware the thermometer shows up in Chrome’s list with a name like <b>ATC_A1B2C3</b>.</p>
 <p>pvvx firmware exists for other models too (Qingping, Miaomiaoce and more), but they haven’t been tested with this page yet and won’t appear in the list.</p>
@@ -190,9 +206,17 @@ const D = {
     errTimeout: 'le thermomètre n’a pas répondu en 20 s — rapprochez-le ou vérifiez la pile',
     errConfig: 'Pas de réponse à la demande de réglages (55) : firmware autre que pvvx, ou thermomètre utilisé par une autre app',
     errMac: 'Le thermomètre n’a pas donné son adresse MAC', errLive: 'Le thermomètre n’a envoyé aucune valeur',
+    about: 'À propos', aboutHtml: `<p><b>HomeWeather</b>, version {v}.</p>
+<h3>Vos données</h3>
+<p>La page fonctionne entièrement sur votre ordinateur. Les mesures des thermomètres restent uniquement dans le dossier que vous avez choisi et ne sont envoyées nulle part : la page n’a ni serveur ni statistiques de visite.</p>
+<h3>Merci</h3>
+<ul>
+<li><a href="https://github.com/pvvx/ATC_MiThermometer" target="_blank" rel="noopener">pvvx</a> — le firmware libre des thermomètres. Sans lui, la page ne pourrait pas récupérer l’historique.</li>
+<li><a href="https://echarts.apache.org" target="_blank" rel="noopener">Apache ECharts</a> — les graphiques.</li>
+</ul>`,
     help: 'Mode d’emploi', done: 'OK', more: '{n} de plus', copied: 'Copié ✓',
     helpHtml: `<h3>À quoi ça sert</h3>
-<p>Cette page montre la température et l’humidité chez vous — sur un jour, une semaine, un mois ou un an. Les thermomètres enregistrent seuls une mesure toutes les demi-heures ; la page les récupère en Bluetooth et les enregistre dans des fichiers sur votre ordinateur.</p>
+<p>Cette page montre la température et l’humidité chez vous — sur un jour, une semaine, un mois ou un an. Les thermomètres enregistrent seuls leurs mesures selon un intervalle réglable (en général toutes les demi-heures) ; la page les récupère en Bluetooth et les enregistre dans des fichiers sur votre ordinateur. Les données ne vont nulle part ailleurs.</p>
 <h3>Quels thermomètres conviennent</h3>
 <p>Pour l’instant, la page ne fonctionne qu’avec un modèle : <b>Xiaomi Mijia LYWSD03MMC</b> — le petit thermomètre carré avec écran. Et seulement s’il a le firmware gratuit <b>pvvx</b> (appelé aussi ATC_MiThermometer) : le logiciel d’origine de Xiaomi ne permet pas de récupérer l’historique. Avec pvvx, le thermomètre apparaît dans la liste de Chrome sous un nom du type <b>ATC_A1B2C3</b>.</p>
 <p>Le firmware pvvx existe aussi pour d’autres modèles (Qingping, Miaomiaoce, etc.), mais ils n’ont pas encore été testés avec cette page et n’apparaîtront pas dans la liste.</p>

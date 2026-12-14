@@ -230,7 +230,16 @@ function placeUnder(pop, w) {
 }
 placeUnder($('prefs'), 300);
 placeUnder($('pick-menu'), 260);
+const VERSION = '1.0';
+$('about').onclick = () => {
+  $('prefs').hidePopover();
+  $('help-title').textContent = t('about');
+  $('help-body').innerHTML = t('aboutHtml', { v: VERSION }); // our own text from prefs.js
+  $('help-dlg').showModal();
+  $('help-dlg').scrollTop = 0;
+};
 $('help').onclick = () => {
+  $('help-title').textContent = t('help');
   $('prefs').hidePopover();
   $('help-body').innerHTML = t('helpHtml'); // our own text from prefs.js, not user data
   $('help-dlg').showModal();
