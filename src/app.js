@@ -264,6 +264,8 @@ function startAdd() {
   // requestDevice must run inside the click, before any other await.
   ble.pickThermometer().then(async (c) => {
     known.set(c.id, c.device);
+    // a thermometer reflashed to pvvx after being marked 'not-pvvx' becomes syncable again
+    localStorage.setItem('btIds', JSON.stringify({ ...JSON.parse(localStorage.getItem('btIds') ?? '{}'), [c.device.id]: c.id }));
     adding = { device: c.device, id: c.id, firstHumidity: c.live.humidity };
     const dup = state.devices.find((d) => d.device === c.id);
     showLive(c.live);
