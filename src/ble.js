@@ -17,10 +17,10 @@ async function step(name, fn) {
   const t0 = performance.now();
   try {
     const r = await fn();
-    debug?.(`→ ${name}: ${Math.round(performance.now() - t0)} мс`);
+    debug?.(`→ ${name}: ${Math.round(performance.now() - t0)} ms`);
     return r;
   } catch (e) {
-    debug?.(`→ ${name}: FAILED after ${Math.round(performance.now() - t0)} мс`);
+    debug?.(`→ ${name}: FAILED after ${Math.round(performance.now() - t0)} ms`);
     throw new Error(`[${name}] ${e.name}: ${e.message}`, { cause: e });
   }
 }
@@ -45,13 +45,13 @@ async function open(device) {
     waiter?.();
   });
   await step('notifications', () => ch.startNotifications());
-  await step('пауза после подписки', () => new Promise((r) => setTimeout(r, SETTLE_MS)));
+  await step('settle after subscribe', () => new Promise((r) => setTimeout(r, SETTLE_MS)));
 
   /** Next notification whose type is in `types`, or null after `ms` of silence. */
   async function next(types, ms = IDLE_MS) {
     const t0 = performance.now();
     const r = await nextRaw(types, ms);
-    if (!types.includes('record')) debug?.(`→ ждал ${types.join('/')}: ${Math.round(performance.now() - t0)} мс${r ? '' : ' (таймаут)'}`);
+    if (!types.includes('record')) debug?.(`→ waited for ${types.join('/')}: ${Math.round(performance.now() - t0)} ms${r ? '' : ' (timeout)'}`);
     return r;
   }
   async function nextRaw(types, ms) {
