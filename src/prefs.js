@@ -36,7 +36,8 @@ const D = {
     errTimeout: 'Термометр не ответил за 20 с — поднесите ближе или проверьте батарейку',
     errConfig: 'Нет ответа от термометра: прошивка не pvvx или он занят другим приложением',
     errMac: 'Термометр не передал MAC-адрес', errLive: 'Термометр не прислал показания',
-    about: 'О программе', aboutHtml: `<p><b>HomeWeather</b>, версия {v}.</p>
+    about: 'О программе', aboutHtml: `<p><b>HomeWeather</b>, версия {v}. Автор — Iliya Glazunov.</p>
+<p><a href="https://github.com/iliyasalve/HomeWeather" target="_blank" rel="noopener">Исходный код на GitHub</a>, лицензия MIT: код можно свободно использовать и изменять.</p>
 <h3>Ваши данные</h3>
 <p>Страница работает целиком на вашем компьютере. Показания термометров хранятся только в выбранной вами папке и никуда не отправляются — сервера и аналитики здесь нет.</p>
 <h3>Спасибо</h3>
@@ -131,7 +132,8 @@ const D = {
     errTimeout: 'The thermometer didn’t respond within 20 s — move it closer or check the battery',
     errConfig: 'No response from the thermometer: it may not have pvvx firmware, or another app is using it',
     errMac: 'The thermometer didn’t report its MAC address', errLive: 'The thermometer didn’t send any readings',
-    about: 'About', aboutHtml: `<p><b>HomeWeather</b>, version {v}.</p>
+    about: 'About', aboutHtml: `<p><b>HomeWeather</b>, version {v}. Made by Iliya Glazunov.</p>
+<p><a href="https://github.com/iliyasalve/HomeWeather" target="_blank" rel="noopener">Source code on GitHub</a>, MIT license: you’re free to use and change it.</p>
 <h3>Your data</h3>
 <p>This page runs entirely on your computer. Thermometer readings stay in the folder you select and are never sent anywhere — there is no server and no analytics.</p>
 <h3>Thanks</h3>
@@ -226,7 +228,8 @@ const D = {
     errTimeout: 'Le thermomètre n’a pas répondu sous 20 s — rapprochez-le ou vérifiez la pile',
     errConfig: 'Pas de réponse du thermomètre : le firmware n’est pas pvvx, ou il est utilisé par une autre application',
     errMac: 'Le thermomètre n’a pas transmis son adresse MAC', errLive: 'Le thermomètre n’a envoyé aucune mesure',
-    about: 'À propos', aboutHtml: `<p><b>HomeWeather</b>, version {v}.</p>
+    about: 'À propos', aboutHtml: `<p><b>HomeWeather</b>, version {v}. Créé par Iliya Glazunov.</p>
+<p><a href="https://github.com/iliyasalve/HomeWeather" target="_blank" rel="noopener">Code source sur GitHub</a>, licence MIT : vous pouvez l’utiliser et le modifier librement.</p>
 <h3>Vos données</h3>
 <p>La page fonctionne entièrement sur votre ordinateur. Les mesures des thermomètres restent uniquement dans le dossier que vous avez choisi et ne sont envoyées nulle part : il n’y a ni serveur ni outil de suivi.</p>
 <h3>Merci</h3>
