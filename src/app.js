@@ -49,10 +49,19 @@ function dataStatus() {
 }
 
 // ---------- empty states ----------
-function empty(title, text, action, onAction) {
+// Outline symbols for the empty states (48×48, drawn with the .empty svg stroke).
+const ICONS = {
+  thermometer: '<path d="M19 9a5 5 0 0 1 10 0v19.5a9 9 0 1 1-10 0z"/><path d="M24 20v14"/><circle cx="24" cy="35" r="3"/>',
+  folder: '<path d="M5 13a3 3 0 0 1 3-3h10l4 4h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/>',
+  lock: '<path d="M5 13a3 3 0 0 1 3-3h10l4 4h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><rect x="18" y="24" width="12" height="9" rx="2"/><path d="M20.5 24v-2.5a3.5 3.5 0 0 1 7 0V24"/>',
+  files: '<path d="M13 5h15l9 9v26a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/><path d="M28 5v9h9M17 24h14M17 30h14M17 36h9"/>',
+};
+function empty(title, text, action, onAction, icon) {
   $('empty').hidden = !title;
   $('rooms').hidden = $('detail').hidden = !!title;
+  if (FULL) $('sync').hidden = !!title; // nothing to sync until there is a folder and a thermometer
   if (!title) return;
+  $('empty-icon').innerHTML = ICONS[icon];
   $('empty-title').textContent = title;
   $('empty-text').textContent = text;
   $('empty-action').textContent = action;
@@ -102,10 +111,11 @@ const valueText = (row, metric) => (!row ? '—' : metric === 'tempC' ? fmt(row.
 
 function render() {
   dataStatus();
+  if (!FULL) $('open').hidden = !state.devices.length; // the empty state has its own «Open files» button
   if (!state.devices.length) {
     return FULL
-      ? empty(t('addFirstTitle'), t('addFirstText'), t('addThermometer'), startAdd)
-      : empty(t('noThermTitle'), t('noThermText'), t('open'), () => $('files').click());
+      ? empty(t('addFirstTitle'), t('addFirstText'), t('addThermometer'), startAdd, 'thermometer')
+      : empty(t('noThermTitle'), t('noThermText'), t('open'), () => $('files').click(), 'files');
   }
   empty(null);
   $('detail').hidden = false;
@@ -415,8 +425,8 @@ async function start() {
   if (s === 'ok') return loadFolder();
   if (s === 'need-permission') {
     return empty(t('permTitle', { name: st.folderName() }), t('permText'), t('allow'),
-      async () => { if (await st.requestAccess()) await loadFolder(); });
+      async () => { if (await st.requestAccess()) await loadFolder(); }, 'lock');
   }
-  empty(t('whereTitle'), t('whereText'), t('chooseFolder'), chooseFolder);
+  empty(t('whereTitle'), t('whereText'), t('chooseFolder'), chooseFolder, 'folder');
 }
 start();
