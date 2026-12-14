@@ -2,6 +2,8 @@
 
 A web page that shows the temperature and humidity history of Xiaomi LYWSD03MMC thermometers running the [pvvx](https://github.com/pvvx/ATC_MiThermometer) firmware. The data lives in CSV files in a folder you choose. No server, no database, no accounts.
 
+**Open it: https://iliyasalve.github.io/HomeWeather/** (GitHub Pages, served over HTTPS, so Web Bluetooth works).
+
 - **Chrome on a computer** connects to the thermometers over Web Bluetooth, downloads their history and appends it to the folder.
 - **Safari on iPhone and other browsers** only show charts from CSV files opened by hand.
 
