@@ -3,7 +3,7 @@ const D = {
   ru: {
     rooms: 'Комнаты', prefs: 'Настройки', lang: 'Язык', theme: 'Тема',
     auto: 'Авто', light: 'Светлая', dark: 'Тёмная',
-    setup: 'Настроить термометр', setupTitle: 'Страница pvvx: интервал рекламы, единицы, прошивка',
+    setup: 'Параметры датчика', setupTitle: 'Страница pvvx: интервал замеров, единицы, прошивка',
     folderLabel: 'Папка с данными', folderTitle: 'Где лежат history.csv и devices.csv. Нажмите, чтобы выбрать другую папку',
     sync: 'Синхронизировать', open: 'Открыть файлы', back: '‹ Дом',
     metric: 'Показатель', temp: 'Температура', hum: 'Влажность', pickAria: 'Комнаты на графике', period: 'Период',
@@ -14,7 +14,7 @@ const D = {
     justNow: 'только что', noDataYet: 'Данных пока нет — синхронизируйте', dataAt: 'Данные на {time}',
     addFirstTitle: 'Добавьте первый термометр',
     addFirstText: 'Положите термометр рядом с компьютером. Chrome покажет список устройств — выберите свой, проверьте показания и дайте ему название.',
-    addThermometer: 'Добавить термометр', noThermTitle: 'Откройте файлы с данными', noThermText: 'Нужны оба файла из папки с данными — выберите их сразу или по очереди.', fileDevices: 'список термометров', fileHistory: 'показания',
+    addThermometer: 'Добавить термометр', noThermTitle: 'Откройте файлы с данными', noThermText: 'Выберите оба файла из папки с данными — можно сразу или по одному.', fileDevices: 'список термометров', fileHistory: 'показания',
     noData: 'Нет данных', lowBattery: 'Замените батарейку', addCard: '+ Термометр', compare: 'Сравнение',
     min: 'Мин', avg: 'Ср', max: 'Макс',
     pickInChrome: 'Выберите термометр в окне Chrome. Если их несколько, нажмите на тот, у которого сигнал сильнее.',
@@ -46,52 +46,52 @@ const D = {
 </ul>`,
     help: 'Как пользоваться', done: 'Готово', more: 'Ещё {n}', copied: 'Скопировано ✓',
     helpHtml: `<h3>Что это</h3>
-<p>Страница показывает, какими дома были температура и влажность — за день, неделю, месяц или год. Термометры сами запоминают показания по расписанию (обычно раз в полчаса), а здесь они забираются по Bluetooth и сохраняются в файлы на вашем компьютере. Никуда больше данные не отправляются.</p>
+<p>Страница показывает температуру и влажность дома — за день, неделю, месяц или год. Термометры сами записывают показания (обычно раз в полчаса), а браузер скачивает их по Bluetooth и сохраняет в файлы на вашем компьютере. В интернет данные не передаются.</p>
 <h3>Какие термометры подходят</h3>
 <p>Сейчас поддерживается только одна модель: <b>Xiaomi Mijia LYWSD03MMC</b> — маленький квадратный термометр с экраном. И только если в нём стоит бесплатная прошивка <b>pvvx</b> (её ещё называют ATC_MiThermometer): с заводской прошивкой Xiaomi историю забрать нельзя. Термометр с прошивкой pvvx виден в списке Chrome под именем вида <b>ATC_A1B2C3</b>.</p>
-<p>Прошивка pvvx бывает и для других моделей (Qingping, Miaomiaoce и др.), но с этой страницей они пока не проверены и в список не попадут.</p>
+<p>Прошивка pvvx есть и для других моделей (Qingping, Miaomiaoce и др.). Они пока не проверены, но вы можете попробовать сами и сообщить о результате <a href="https://github.com/iliyasalve/HomeWeather/issues" target="_blank" rel="noopener">автору</a> — так список моделей будет пополняться.</p>
 <h3>Как поставить прошивку pvvx</h3>
-<p>Делается один раз, по Bluetooth, без проводов и разборки. Займёт несколько минут.</p>
+<p>Это нужно сделать всего один раз — по Bluetooth, без проводов и разборки. Всё займёт пару минут.</p>
 <ol>
-<li>Вставьте в термометр свежую батарейку: если заряд ниже 40%, прошивка может сорваться.</li>
-<li>На компьютере в Chrome откройте <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">страницу прошивки</a> (это же пункт «Настроить термометр» в меню).</li>
-<li>Нажмите <b>Connect</b> и выберите в списке <b>LYWSD03MMC</b>.</li>
-<li>Если появится кнопка <b>Do Activation</b> — нажмите её.</li>
-<li>Нажмите кнопку <b>Custom Firmware</b> (с номером версии), затем <b>Start Flashing</b>. Держите термометр рядом и не закрывайте вкладку, пока не закончится.</li>
-<li>Термометр перезагрузится и будет называться <b>ATC_…</b>. Теперь его можно добавлять сюда.</li>
+<li>Поставьте в термометр свежую батарейку: при заряде ниже 40% обновление может прерваться на полпути, и устройство может превратиться в кирпич.</li>
+<li>Откройте в браузере на компьютере <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">страницу прошивки</a>.</li>
+<li>Нажмите <b>Connect</b> и выберите <b>LYWSD03MMC</b> в появившемся списке.</li>
+<li>Когда появится кнопка <b>Do Activation</b>, нажмите её.</li>
+<li>Нажмите <b>Custom Firmware</b> (рядом с ней указана версия), а затем — <b>Start Flashing</b>. Положите термометр рядом с компьютером и не закрывайте вкладку, пока процесс не завершится.</li>
+<li>После этого термометр перезагрузится и появится под именем вроде <b>ATC_…</b>. Готово — теперь его можно добавлять сюда.</li>
 </ol>
-<p>Если на шаге 3 или 4 возникла ошибка, скорее всего у вас термометр выпуска 2025 года — в первый раз его нужно прошивать по особой инструкции на <a href="https://github.com/pvvx/ATC_MiThermometer#readme" target="_blank" rel="noopener">сайте автора прошивки</a> (на английском).</p>
+<p>Если на шаге 3 или 4 что-то пошло не так, скорее всего у вас модель выпуска 2025 года — в первый раз её нужно прошивать по отдельной инструкции на <a href="https://github.com/pvvx/ATC_MiThermometer#readme" target="_blank" rel="noopener">сайте автора прошивки</a> (на английском).</p>
 <h3>Первый запуск на компьютере</h3>
-<p>Нужен браузер <b>Google Chrome</b>: в Safari Bluetooth не работает.</p>
+<p>Понадобится <b>Google Chrome</b>, <b>Opera</b>, <b>Edge</b> или другой браузер на базе Chromium — в остальных браузерах (вроде Safari или Firefox) подключение по Bluetooth не поддерживается.</p>
 <ol>
-<li><b>Разрешите Chrome запоминать термометры.</b> Иначе он будет каждый раз спрашивать, к какому термометру подключиться. Это делается один раз:
+<li><b>Разрешите Chrome запоминать термометры.</b> Если этого не сделать, браузер будет каждый раз переспрашивать, к какому устройству подключаться. Настройка разовая:
 <ol type="a">
 <li>Нажмите <button type="button" class="copy" data-copy="chrome://flags/#enable-web-bluetooth-new-permissions-backend">Скопировать адрес</button></li>
-<li>Откройте в Chrome новую вкладку (⌘T на Mac, Ctrl+T на Windows), щёлкните по адресной строке вверху, вставьте адрес (⌘V или Ctrl+V) и нажмите Enter.</li>
-<li>Откроется страница служебных настроек Chrome, нужная строка будет подсвечена: «Use the new permissions backend for Web Bluetooth». В списке справа от неё выберите <b>Enabled</b>.</li>
-<li>Внизу появится кнопка <b>Relaunch</b> («Перезапустить»). Нажмите её — Chrome перезапустится, открытые вкладки сохранятся.</li>
+<li>Откройте новую вкладку в Chrome (⌘T на Mac или Ctrl+T на Windows), вставьте адрес в строку вверху (⌘V / Ctrl+V) и нажмите Enter.</li>
+<li>Откроется страница служебных настроек Chrome, где сразу будет подсвечена нужная строка — «Use the new permissions backend for Web Bluetooth». Выберите справа от неё <b>Enabled</b>.</li>
+<li>Внизу появится кнопка <b>Relaunch</b> («Перезапустить»). Нажмите её: Chrome перезапустится, а все открытые вкладки останутся на месте.</li>
 </ol></li>
-<li><b>Выберите, где хранить данные.</b> Страница попросит выбрать папку. Удобнее всего создать папку в iCloud Drive, например «Термометры», — тогда данные будут видны и на iPhone. Когда Chrome спросит, можно ли изменять файлы в папке, разрешите.</li>
-<li><b>Добавьте термометр.</b> Положите его рядом с компьютером и нажмите «+ Термометр». Chrome покажет устройства поблизости — выберите своё и нажмите «Подключить». Потом подышите на термометр и нажмите «Обновить»: если влажность выросла, это точно ваш термометр, а не соседский. Придумайте название, например «Кухня».</li>
+<li><b>Выберите, где хранить данные.</b> Браузер попросит указать папку. Если вы пользуетесь iPhone, удобнее всего создать её в iCloud Drive (например, назвать «Термометры») — тогда графики можно будет смотреть и с телефона. Когда Chrome запросит разрешение на изменение файлов в этой папке, подтвердите.</li>
+<li><b>Добавьте термометр.</b> Положите его рядом с компьютером и нажмите «+ Термометр». Chrome покажет список устройств поблизости — выберите своё и нажмите «Подключить». Затем подышите на датчик и нажмите «Обновить»: если влажность поползла вверх, вы нашли именно свой термометр, а не соседский. Осталось дать ему имя — например, «Кухня».</li>
 </ol>
-<h3>Дальше</h3>
-<p>Примерно раз в неделю открывайте страницу и нажимайте «Синхронизировать». Память у термометра небольшая: если долго не забирать данные, самые старые пропадут.</p>
-<p>После перезапуска Chrome страница может попросить «Разрешить доступ» к папке — просто нажмите эту кнопку.</p>
-<h3>На iPhone</h3>
-<p>На телефоне можно только смотреть графики. Нажмите «Открыть файлы», найдите папку с данными в iCloud Drive и отметьте оба файла: history.csv и devices.csv.</p>
+<h3>Как обновлять данные</h3>
+<p>Примерно раз в неделю открывайте эту страницу и нажимайте «Синхронизировать». Внутренняя память у термометра небольшая: если долго не считывать данные, старые записи начнут затираться.</p>
+<p>Иногда после перезапуска Chrome появляется кнопка «Разрешить доступ» к папке с файлами — просто нажмите её.</p>
 <h3>Как читать график</h3>
 <ul>
-<li>Вверху выберите, что смотреть — температуру или влажность — и за какой срок.</li>
-<li>Чтобы рассмотреть кусок графика подробнее, проведите по нему пальцем или мышью с зажатой кнопкой. «Весь период» вернёт исходный масштаб.</li>
-<li>Чтобы сравнить несколько комнат, выберите их названия над графиком.</li>
+<li>Вверху можно переключиться между температурой и влажностью и выбрать нужный период.</li>
+<li>Чтобы приблизить отдельный участок, выделите его на графике пальцем или мышкой с зажатой кнопкой. Кнопка «Весь период» вернёт обычный вид.</li>
+<li>Если хотите сравнить несколько комнат на одном графике, просто отметьте их названия сверху.</li>
 </ul>
-<h3>«Настроить термометр»</h3>
-<p>Этот пункт меню открывает сайт автора программы, которая работает внутри термометра. Там можно, например, поменять, как часто он измеряет. Если всё работает, заходить туда не нужно.</p>`,
+<h3>На iPhone</h3>
+<p>С телефона можно только смотреть графики. Нажмите «Открыть файлы», найдите свою папку в iCloud Drive и выберите оба файла: history.csv и devices.csv.</p>
+<h3>«Параметры датчика»</h3>
+<p>Этот пункт меню открывает <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">веб-инструмент от автора прошивки</a>. Там можно, например, изменить, как часто термометр делает замеры. Если вас всё устраивает, заходить туда не понадобится.</p>`,
   },
   en: {
     rooms: 'Rooms', prefs: 'Settings', lang: 'Language', theme: 'Theme',
     auto: 'Auto', light: 'Light', dark: 'Dark',
-    setup: 'Configure thermometer', setupTitle: 'pvvx page: advertising interval, units, firmware',
+    setup: 'Sensor parameters', setupTitle: 'pvvx page: measurement interval, units, firmware',
     folderLabel: 'Data folder', folderTitle: 'Where history.csv and devices.csv live. Click to choose another folder',
     sync: 'Sync', open: 'Open files', back: '‹ Home',
     metric: 'Metric', temp: 'Temperature', hum: 'Humidity', pickAria: 'Rooms on the chart', period: 'Period',
@@ -102,7 +102,7 @@ const D = {
     justNow: 'just now', noDataYet: 'No data yet — sync to load it', dataAt: 'Last reading: {time}',
     addFirstTitle: 'Add your first thermometer',
     addFirstText: 'Put the thermometer near your computer. Chrome will list nearby devices — pick yours, check the readings and give it a name.',
-    addThermometer: 'Add thermometer', noThermTitle: 'Open your data files', noThermText: 'Both files from your data folder are needed — pick them together or one at a time.', fileDevices: 'thermometer list', fileHistory: 'readings',
+    addThermometer: 'Add thermometer', noThermTitle: 'Open your data files', noThermText: 'Select both files from your data folder — together or one by one.', fileDevices: 'thermometer list', fileHistory: 'readings',
     noData: 'No data', lowBattery: 'Replace the battery', addCard: '+ Thermometer', compare: 'Comparison',
     min: 'Min', avg: 'Avg', max: 'Max',
     pickInChrome: 'Select your thermometer in the Chrome popup. If several appear, pick the one with the strongest signal.',
@@ -134,52 +134,52 @@ const D = {
 </ul>`,
     help: 'How to use', done: 'Done', more: '{n} more', copied: 'Copied ✓',
     helpHtml: `<h3>What this is</h3>
-<p>This page tracks temperature and humidity in your home — over a day, week, month or year. The thermometers record readings on their own on a schedule (usually every half hour); this page collects them over Bluetooth and saves them to files on your computer. The data goes nowhere else.</p>
+<p>This page shows the temperature and humidity in your home — over a day, week, month or year. The thermometers log readings automatically (usually every half hour), and your browser downloads them over Bluetooth and saves them to files on your computer. Nothing is sent over the internet.</p>
 <h3>Which thermometers work</h3>
 <p>Right now it works with one model only: <b>Xiaomi Mijia LYWSD03MMC</b> — the small square thermometer with a display. It also requires the free <b>pvvx</b> firmware (also called ATC_MiThermometer), as Xiaomi’s stock firmware doesn’t let you download the history. With pvvx firmware, the thermometer shows up in Chrome’s list with a name like <b>ATC_A1B2C3</b>.</p>
-<p>pvvx firmware exists for other models too (Qingping, Miaomiaoce, etc.), but they haven’t been tested here yet and won’t appear in the list.</p>
+<p>pvvx firmware is available for other models too (Qingping, Miaomiaoce, etc.). They haven’t been tested yet, but you’re welcome to try them yourself and let <a href="https://github.com/iliyasalve/HomeWeather/issues" target="_blank" rel="noopener">the author</a> know so the list of models can grow.</p>
 <h3>How to install the pvvx firmware</h3>
-<p>You do it once, over Bluetooth — no wires, no opening the case. It takes a few minutes.</p>
+<p>You only need to do this once — over Bluetooth, with no wires or taking anything apart. It takes just a couple of minutes.</p>
 <ol>
-<li>Put a fresh battery in the thermometer: below 40% the update can fail.</li>
-<li>On your computer, open the <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">firmware page</a> in Chrome (it’s also “Configure thermometer” in the menu).</li>
-<li>Press <b>Connect</b> and pick <b>LYWSD03MMC</b> in the list.</li>
-<li>If a <b>Do Activation</b> button appears, press it.</li>
-<li>Press the <b>Custom Firmware</b> button (with a version number), then <b>Start Flashing</b>. Keep the thermometer close and don’t close the tab until it’s done.</li>
-<li>The thermometer will restart and appear as <b>ATC_…</b>. You can now add it here.</li>
+<li>Put a fresh battery in the thermometer: below 40% the update can fail partway through and brick the device.</li>
+<li>On your computer, open the <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">firmware page</a> in your browser.</li>
+<li>Press <b>Connect</b> and select <b>LYWSD03MMC</b> from the list.</li>
+<li>When the <b>Do Activation</b> button appears, press it.</li>
+<li>Press <b>Custom Firmware</b> (with the version number), then <b>Start Flashing</b>. Keep the thermometer next to your computer and don’t close the tab until it finishes.</li>
+<li>The thermometer will restart and show up with a name like <b>ATC_…</b>. You’re all set — now you can add it here.</li>
 </ol>
-<p>If step 3 or 4 fails, you probably have a thermometer made in 2025 — its first update requires extra steps described on the <a href="https://github.com/pvvx/ATC_MiThermometer#readme" target="_blank" rel="noopener">firmware author’s site</a>.</p>
+<p>If something goes wrong at step 3 or 4, you likely have a 2025 model — its first flash requires separate steps described on the <a href="https://github.com/pvvx/ATC_MiThermometer#readme" target="_blank" rel="noopener">firmware author’s site</a>.</p>
 <h3>First time on a computer</h3>
-<p>You need <b>Google Chrome</b>: Bluetooth doesn’t work in Safari.</p>
+<p>You’ll need <b>Google Chrome</b>, <b>Opera</b>, <b>Edge</b> or another Chromium-based browser — other browsers (such as Safari or Firefox) don’t support Bluetooth.</p>
 <ol>
-<li><b>Let Chrome remember your thermometers.</b> Otherwise it will ask which thermometer to connect to every time. You only do this once:
+<li><b>Let Chrome remember your thermometers.</b> Otherwise, it will ask which device to connect to every single time. You only set this once:
 <ol type="a">
 <li>Press <button type="button" class="copy" data-copy="chrome://flags/#enable-web-bluetooth-new-permissions-backend">Copy address</button></li>
-<li>Open a new tab in Chrome (⌘T on a Mac, Ctrl+T on Windows), click the address bar at the top, paste (⌘V or Ctrl+V) and press Enter.</li>
-<li>Chrome’s advanced settings page opens with the right line highlighted: “Use the new permissions backend for Web Bluetooth”. In the dropdown to its right, choose <b>Enabled</b>.</li>
-<li>A <b>Relaunch</b> button appears at the bottom. Press it — Chrome will restart and keep your open tabs.</li>
+<li>Open a new tab in Chrome (⌘T on Mac or Ctrl+T on Windows), paste the address into the bar at the top (⌘V / Ctrl+V) and press Enter.</li>
+<li>Chrome’s flags page will open with the right line already highlighted: “Use the new permissions backend for Web Bluetooth”. Choose <b>Enabled</b> from the dropdown on its right.</li>
+<li>A <b>Relaunch</b> button will appear at the bottom. Click it — Chrome restarts and keeps all your open tabs.</li>
 </ol></li>
-<li><b>Choose where to store the data.</b> The page asks for a folder. The easiest option is a new folder in iCloud Drive, say “Thermometers” — then the data appears on your iPhone too. When Chrome asks for permission to modify files in the folder, allow it.</li>
-<li><b>Add a thermometer.</b> Place it next to your computer and press “+ Thermometer”. Chrome lists nearby devices — pick yours and press “Pair”. Then breathe on the thermometer and press “Refresh”: if humidity went up, it’s definitely yours and not a neighbour’s. Give it a name, such as “Kitchen”.</li>
+<li><b>Choose where to save your data.</b> The browser will ask for a folder. If you use an iPhone, creating one in iCloud Drive (say “Thermometers”) lets you view the charts on your phone too. Allow Chrome to modify files in that folder when asked.</li>
+<li><b>Add a thermometer.</b> Place it next to your computer and press “+ Thermometer”. Chrome lists nearby devices — pick yours and click “Pair”. Then breathe on the sensor and press “Refresh”: if the humidity climbs, that’s definitely yours and not a neighbour’s. Give it a name, such as “Kitchen”.</li>
 </ol>
-<h3>After that</h3>
-<p>About once a week, open the page and press “Sync”. The thermometer’s memory is small: if you wait too long, the oldest readings are lost.</p>
-<p>After Chrome restarts, the page may ask you to “Allow access” to the folder — just press that button.</p>
-<h3>On iPhone</h3>
-<p>On iPhone, you can only view the charts. Press “Open files”, find the data folder in iCloud Drive and select both files: history.csv and devices.csv.</p>
+<h3>Keeping data up to date</h3>
+<p>Open this page about once a week and press “Sync”. The thermometer’s built-in memory is small: if you wait too long between syncs, older readings start getting overwritten.</p>
+<p>Sometimes after restarting Chrome, an “Allow access” button appears for your data folder — just click it.</p>
 <h3>Reading the chart</h3>
 <ul>
-<li>At the top, choose what to view — temperature or humidity — and the time range.</li>
-<li>To inspect part of the chart more closely, drag across it with your finger, or click and drag with your mouse. Press “Full range” to zoom back out.</li>
-<li>To compare rooms, select multiple rooms above the chart.</li>
+<li>At the top, switch between temperature and humidity and pick the time range you want.</li>
+<li>To zoom in on a section, drag across it with your finger or hold down your mouse button and drag. “Full range” resets the view.</li>
+<li>To compare several rooms on one chart, simply select their names above it.</li>
 </ul>
-<h3>“Configure thermometer”</h3>
-<p>This menu item opens the website of the developer who created the thermometer’s firmware. There you can, for example, change how often it takes readings. If everything works, you don’t need to change anything there.</p>`,
+<h3>On iPhone</h3>
+<p>On your phone, you can only view saved charts. Press “Open files”, find your folder in iCloud Drive and select both files: history.csv and devices.csv.</p>
+<h3>“Sensor parameters”</h3>
+<p>This menu item opens the <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">firmware author’s web tool</a>. There you can change things like how often the thermometer takes readings. If everything works as you like, there’s no need to go there.</p>`,
   },
   fr: {
     rooms: 'Pièces', prefs: 'Réglages', lang: 'Langue', theme: 'Thème',
     auto: 'Auto', light: 'Clair', dark: 'Sombre',
-    setup: 'Configurer le thermomètre', setupTitle: 'Page pvvx : intervalle d’annonce, unités, firmware',
+    setup: 'Paramètres du capteur', setupTitle: 'Page pvvx : intervalles, unités, firmware',
     folderLabel: 'Dossier de données', folderTitle: 'Emplacement de history.csv et devices.csv. Cliquez pour choisir un autre dossier',
     sync: 'Synchroniser', open: 'Ouvrir les fichiers', back: '‹ Maison',
     metric: 'Mesure', temp: 'Température', hum: 'Humidité', pickAria: 'Pièces sur le graphique', period: 'Période',
@@ -190,7 +190,7 @@ const D = {
     justNow: 'à l’instant', noDataYet: 'Pas encore de données — synchronisez', dataAt: 'Données : {time}',
     addFirstTitle: 'Ajoutez votre premier thermomètre',
     addFirstText: 'Placez le thermomètre près de votre ordinateur. Chrome affichera les appareils à proximité — choisissez le vôtre, vérifiez les mesures et nommez-le.',
-    addThermometer: 'Ajouter un thermomètre', noThermTitle: 'Ouvrez vos fichiers de données', noThermText: 'Les deux fichiers du dossier de données sont nécessaires — ouvrez-les ensemble ou l’un après l’autre.', fileDevices: 'liste des thermomètres', fileHistory: 'mesures',
+    addThermometer: 'Ajouter un thermomètre', noThermTitle: 'Ouvrez vos fichiers de données', noThermText: 'Sélectionnez les deux fichiers de votre dossier de données, ensemble ou un par un.', fileDevices: 'liste des thermomètres', fileHistory: 'mesures',
     noData: 'Aucune donnée', lowBattery: 'Remplacez la pile', addCard: '+ Thermomètre', compare: 'Comparaison',
     min: 'Min', avg: 'Moy', max: 'Max',
     pickInChrome: 'Choisissez le thermomètre dans la fenêtre Chrome. S’il y en a plusieurs, sélectionnez celui dont le signal est le plus fort.',
@@ -222,47 +222,47 @@ const D = {
 </ul>`,
     help: 'Mode d’emploi', done: 'OK', more: '{n} de plus', copied: 'Copié ✓',
     helpHtml: `<h3>À quoi ça sert</h3>
-<p>Cette page affiche la température et l’humidité chez vous — sur un jour, une semaine, un mois ou un an. Les thermomètres enregistrent automatiquement leurs mesures selon un intervalle réglable (en général toutes les demi-heures) ; la page les récupère en Bluetooth et les enregistre dans des fichiers sur votre ordinateur. Les données ne vont nulle part ailleurs.</p>
+<p>Cette page affiche la température et l’humidité chez vous — sur un jour, une semaine, un mois ou un an. Les thermomètres mémorisent leurs mesures automatiquement (en général toutes les demi-heures) ; votre navigateur les récupère en Bluetooth et les enregistre dans des fichiers sur votre ordinateur. Aucune donnée n’est envoyée sur Internet.</p>
 <h3>Quels thermomètres sont compatibles</h3>
 <p>Pour l’instant, la page ne fonctionne qu’avec un seul modèle : <b>Xiaomi Mijia LYWSD03MMC</b> — le petit thermomètre carré avec écran. Et seulement s’il utilise le firmware gratuit <b>pvvx</b> (appelé aussi ATC_MiThermometer) : le logiciel d’origine de Xiaomi ne permet pas de récupérer l’historique. Avec pvvx, le thermomètre apparaît dans la liste de Chrome sous un nom du type <b>ATC_A1B2C3</b>.</p>
-<p>Le firmware pvvx existe aussi pour d’autres modèles (Qingping, Miaomiaoce, etc.), mais ils n’ont pas encore été testés avec cette page et n’apparaîtront pas dans la liste.</p>
+<p>Le firmware pvvx existe aussi pour d’autres modèles (Qingping, Miaomiaoce, etc.). Ils n’ont pas encore été testés, mais vous pouvez essayer par vous-même et en informer <a href="https://github.com/iliyasalve/HomeWeather/issues" target="_blank" rel="noopener">l’auteur</a> pour compléter la liste des modèles.</p>
 <h3>Installer le firmware pvvx</h3>
-<p>À faire une seule fois, en Bluetooth — sans fil ni démontage. Comptez quelques minutes.</p>
+<p>C’est une opération unique, en Bluetooth, sans fil ni démontage. Cela prend tout au plus quelques minutes.</p>
 <ol>
-<li>Mettez une pile neuve dans le thermomètre : en dessous de 40 %, la mise à jour peut échouer.</li>
-<li>Sur votre ordinateur, ouvrez la <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">page du firmware</a> dans Chrome (c’est aussi « Configurer le thermomètre » dans le menu).</li>
-<li>Appuyez sur <b>Connect</b> et choisissez <b>LYWSD03MMC</b> dans la liste.</li>
-<li>Si un bouton <b>Do Activation</b> apparaît, appuyez dessus.</li>
-<li>Appuyez sur le bouton <b>Custom Firmware</b> (avec un numéro de version), puis sur <b>Start Flashing</b>. Gardez le thermomètre à proximité et ne fermez pas l’onglet avant la fin.</li>
-<li>Le thermomètre redémarre et s’appelle désormais <b>ATC_…</b>. Vous pouvez l’ajouter ici.</li>
+<li>Mettez une pile neuve dans le thermomètre : en dessous de 40 %, la mise à jour risque d’échouer en cours de route et de rendre l’appareil inutilisable.</li>
+<li>Sur votre ordinateur, ouvrez la <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">page du firmware</a> dans votre navigateur.</li>
+<li>Appuyez sur <b>Connect</b> et choisissez <b>LYWSD03MMC</b> dans la liste qui s’affiche.</li>
+<li>Lorsque le bouton <b>Do Activation</b> apparaît, appuyez dessus.</li>
+<li>Appuyez sur <b>Custom Firmware</b> (avec le numéro de version), puis sur <b>Start Flashing</b>. Gardez le thermomètre près de l’ordinateur et ne fermez pas l’onglet avant la fin.</li>
+<li>Le thermomètre redémarre ensuite sous un nom comme <b>ATC_…</b>. C’est prêt — vous pouvez maintenant l’ajouter ici.</li>
 </ol>
-<p>Si l’étape 3 ou 4 échoue, votre thermomètre date probablement de 2025 — la première mise à jour nécessite alors une procédure particulière, décrite sur le <a href="https://github.com/pvvx/ATC_MiThermometer#readme" target="_blank" rel="noopener">site de l’auteur du firmware</a> (en anglais).</p>
+<p>Si l’étape 3 ou 4 échoue, votre thermomètre date probablement de 2025 : la première mise à jour demande une procédure distincte, décrite sur le <a href="https://github.com/pvvx/ATC_MiThermometer#readme" target="_blank" rel="noopener">site de l’auteur du firmware</a> (en anglais).</p>
 <h3>Première utilisation sur ordinateur</h3>
-<p>Il faut le navigateur <b>Google Chrome</b> : le Bluetooth ne fonctionne pas dans Safari.</p>
+<p>Il vous faut <b>Google Chrome</b>, <b>Opera</b>, <b>Edge</b> ou un autre navigateur basé sur Chromium — les autres navigateurs (comme Safari ou Firefox) ne prennent pas en charge le Bluetooth.</p>
 <ol>
-<li><b>Autorisez Chrome à mémoriser vos thermomètres.</b> Sinon, il demandera à chaque fois à quel thermomètre se connecter. À faire une seule fois :
+<li><b>Autorisez Chrome à mémoriser vos thermomètres.</b> Sinon, il vous demandera à chaque fois à quel appareil se connecter. Ce réglage ne se fait qu’une fois :
 <ol type="a">
 <li>Appuyez sur <button type="button" class="copy" data-copy="chrome://flags/#enable-web-bluetooth-new-permissions-backend">Copier l’adresse</button></li>
-<li>Ouvrez un nouvel onglet dans Chrome (⌘T sur Mac, Ctrl+T sur Windows), cliquez dans la barre d’adresse en haut, collez (⌘V ou Ctrl+V) et appuyez sur Entrée.</li>
-<li>La page des réglages avancés de Chrome s’ouvre, la bonne ligne est surlignée : « Use the new permissions backend for Web Bluetooth ». Dans la liste à droite, choisissez <b>Enabled</b>.</li>
-<li>Un bouton <b>Relaunch</b> (« Relancer ») apparaît en bas. Appuyez dessus — Chrome redémarre et conserve vos onglets ouverts.</li>
+<li>Ouvrez un nouvel onglet dans Chrome (⌘T sur Mac ou Ctrl+T sur Windows), collez l’adresse dans la barre en haut (⌘V / Ctrl+V) et appuyez sur Entrée.</li>
+<li>La page des réglages avancés de Chrome s’ouvre avec la bonne ligne déjà surlignée : « Use the new permissions backend for Web Bluetooth ». Sélectionnez <b>Enabled</b> dans la liste à droite.</li>
+<li>Un bouton <b>Relaunch</b> (« Relancer ») apparaît en bas. Cliquez dessus : Chrome redémarre tout en conservant vos onglets ouverts.</li>
 </ol></li>
-<li><b>Choisissez où enregistrer les données.</b> La page demande un dossier. Le plus simple : créer un dossier dans iCloud Drive, par exemple « Thermomètres » — les données seront alors visibles aussi sur votre iPhone. Quand Chrome demande si la page peut modifier les fichiers du dossier, acceptez.</li>
-<li><b>Ajoutez un thermomètre.</b> Posez-le près de votre ordinateur et appuyez sur « + Thermomètre ». Chrome affiche les appareils à proximité — choisissez le vôtre et appuyez sur « Associer ». Soufflez ensuite sur le thermomètre et appuyez sur « Actualiser » : si l’humidité monte, c’est bien le vôtre et pas celui du voisin. Donnez-lui un nom, par exemple « Cuisine ».</li>
+<li><b>Choisissez où enregistrer les données.</b> Le navigateur va vous demander un dossier. Si vous utilisez un iPhone, le plus pratique est de le créer dans iCloud Drive (par exemple « Thermomètres ») pour consulter aussi les graphiques sur votre téléphone. Quand Chrome demande l’autorisation de modifier les fichiers de ce dossier, acceptez.</li>
+<li><b>Ajoutez un thermomètre.</b> Posez-le près de votre ordinateur et appuyez sur « + Thermomètre ». Chrome affiche les appareils à proximité : choisissez le vôtre et cliquez sur « Associer ». Soufflez ensuite sur le capteur et appuyez sur « Actualiser » : si l’humidité grimpe, c’est bien le vôtre et non celui du voisin. Il ne reste plus qu’à lui donner un nom, par exemple « Cuisine ».</li>
 </ol>
-<h3>Ensuite</h3>
-<p>Environ une fois par semaine, ouvrez la page et appuyez sur « Synchroniser ». La mémoire du thermomètre est limitée : si vous attendez trop, les mesures les plus anciennes sont perdues.</p>
-<p>Après un redémarrage de Chrome, la page peut demander « Autoriser l’accès » au dossier — appuyez simplement sur ce bouton.</p>
-<h3>Sur iPhone</h3>
-<p>Sur iPhone, vous pouvez uniquement consulter les graphiques. Appuyez sur « Ouvrir les fichiers », trouvez le dossier de données dans iCloud Drive et sélectionnez les deux fichiers : history.csv et devices.csv.</p>
+<h3>Mettre à jour les données</h3>
+<p>Environ une fois par semaine, ouvrez cette page et appuyez sur « Synchroniser ». La mémoire interne du thermomètre est limitée : si vous attendez trop longtemps, les relevés les plus anciens finiront par être écrasés.</p>
+<p>Il arrive qu’après un redémarrage de Chrome, le bouton « Autoriser l’accès » au dossier apparaisse — cliquez simplement dessus.</p>
 <h3>Lire le graphique</h3>
 <ul>
-<li>En haut, choisissez la mesure à afficher — température ou humidité — et sur quelle période.</li>
-<li>Pour voir une zone de plus près, glissez le doigt dessus, ou maintenez le bouton de la souris enfoncé en déplaçant le curseur. Appuyez sur « Toute la période » pour revenir à la vue complète.</li>
-<li>Pour comparer plusieurs pièces, sélectionnez-les au-dessus du graphique.</li>
+<li>En haut, passez librement de la température à l’humidité et choisissez la période souhaitée.</li>
+<li>Pour zoomer sur une zone, faites glisser le doigt dessus, ou maintenez le bouton de la souris enfoncé en déplaçant le curseur. « Toute la période » rétablit la vue normale.</li>
+<li>Pour comparer plusieurs pièces sur un même graphique, cochez simplement leurs noms au-dessus.</li>
 </ul>
-<h3>« Configurer le thermomètre »</h3>
-<p>Cette option du menu ouvre le site de l’auteur du logiciel interne (firmware) du thermomètre. Vous pouvez y modifier, par exemple, la fréquence des mesures. Si tout fonctionne, inutile d’y aller.</p>`,
+<h3>Sur iPhone</h3>
+<p>Sur téléphone, vous pouvez uniquement consulter les graphiques enregistrés. Appuyez sur « Ouvrir les fichiers », ouvrez votre dossier dans iCloud Drive et sélectionnez les deux fichiers : history.csv et devices.csv.</p>
+<h3>« Paramètres du capteur »</h3>
+<p>Cette option du menu ouvre <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">l’outil en ligne de l’auteur du firmware</a>. Vous pouvez y ajuster, par exemple, la fréquence des mesures. Si tout vous convient, inutile d’y toucher.</p>`,
   },
 };
 export const LANGS = { ru: 'Русский', en: 'English', fr: 'Français' };
