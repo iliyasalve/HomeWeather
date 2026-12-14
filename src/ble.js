@@ -130,7 +130,16 @@ export async function permittedDevices() {
  * @returns {Promise<{id: string, rows: object[], skipped: boolean}>}
  */
 export async function syncDevice(device, isMine, sinceFor, onProgress = () => {}) {
-  const s = await open(device);
+  let s;
+  try {
+    s = await open(device);
+  } catch (e) {
+    // The link sometimes drops right after connecting ("GATT Server is disconnected"); one retry fixes it.
+    // Not retried: stock firmware, or a connect that already timed out (would cost another 20 s).
+    if (e.notPvvx || e.cause?.name !== 'NetworkError' || e.message.startsWith('[connect]')) throw e;
+    debug?.('→ retry after dropped link');
+    s = await open(device);
+  }
   if (!isMine(s.id)) { s.close(); return { id: s.id, rows: [], skipped: true }; }
   const sinceTs = sinceFor(s.id);
   let rows = [];
