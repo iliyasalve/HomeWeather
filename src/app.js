@@ -332,7 +332,8 @@ $('sync').onclick = async () => {
     const mine = new Set(state.devices.map((d) => d.device));
     const done = new Set();
     const lastTs = (id) => state.history.filter((r) => r.device === id).map((r) => r.ts).sort().at(-1) ?? null;
-    let queue = syncQueue([...(await ble.permittedDevices()), ...known.values()], mine);
+    const remembered = JSON.parse(localStorage.getItem('btIds') ?? '{}');
+    let queue = syncQueue([...(await ble.permittedDevices()), ...known.values()], mine, remembered);
     if (!queue.length) {
       status(t('chooseInChrome'));
       queue = [await ble.chooseDevice()];
@@ -343,13 +344,15 @@ $('sync').onclick = async () => {
         status(done.size ? t('syncingN', { done: done.size, all: mine.size }) : t('syncing'));
         const res = await ble.syncDevice(dev, (id) => mine.has(id) && !done.has(id), lastTs,
           (n) => status(t('received', { label: labelOf([...mine].find((id) => !done.has(id)) ?? ''), n })));
+        remembered[dev.id] = res.id; // next time go straight to the right device
+        localStorage.setItem('btIds', JSON.stringify(remembered));
         if (res.skipped) continue;
         known.set(res.id, dev);
         done.add(res.id);
         const fresh = csv.newRows(state.history, res.rows);
         await st.appendFile('history.csv', csv.toCsvLines(fresh), csv.HISTORY_HEADER);
         results.push(`${labelOf(res.id)}: +${fresh.length}`);
-      } catch { /* device out of range or busy: reported below as not synced */ }
+      } catch (e) { if (DEBUG) steps.push(`${dev.name ?? dev.id}: ${e.message}`); } // out of range or busy: reported below as not synced
     }
     const missed = state.devices.filter((d) => !done.has(d.device)).map((d) => d.label);
     const tLoad = performance.now();

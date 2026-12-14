@@ -20,6 +20,7 @@ async function step(name, fn) {
     debug?.(`→ ${name}: ${Math.round(performance.now() - t0)} мс`);
     return r;
   } catch (e) {
+    debug?.(`→ ${name}: FAILED after ${Math.round(performance.now() - t0)} мс`);
     throw new Error(`[${name}] ${e.name}: ${e.message}`, { cause: e });
   }
 }

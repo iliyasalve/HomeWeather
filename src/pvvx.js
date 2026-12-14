@@ -103,10 +103,12 @@ export async function readNewRecords(next, device, sinceTs, onProgress = () => {
  * so: one entry per device, our own (by pvvx name ATC_xxxxxx) first, other pvvx thermometers skipped,
  * unknown names (e.g. a name cached from stock firmware) last — the caller stops once all of ours are done.
  */
-export function syncQueue(devices, mine) {
+export function syncQueue(devices, mine, remembered = {}) {
   const seen = new Set();
   const uniq = devices.filter((d) => !seen.has(d.id) && seen.add(d.id));
-  const ours = uniq.filter((d) => mine.has(d.name));
-  const unknown = uniq.filter((d) => !mine.has(d.name) && !d.name?.startsWith('ATC_'));
+  // remembered: Chrome device id → thermometer id from earlier syncs (Chrome may keep showing a stale name)
+  const idOf = (d) => remembered[d.id] ?? (d.name?.startsWith('ATC_') ? d.name : null);
+  const ours = uniq.filter((d) => mine.has(idOf(d)));
+  const unknown = uniq.filter((d) => idOf(d) === null);
   return [...ours, ...unknown];
 }
