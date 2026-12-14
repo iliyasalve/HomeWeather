@@ -1,7 +1,7 @@
 // Language and theme. Both are remembered in localStorage; language defaults to the browser's, theme to the system's.
 const D = {
   ru: {
-    home: 'Дом', rooms: 'Комнаты', prefs: 'Настройки', lang: 'Язык', theme: 'Тема',
+    rooms: 'Комнаты', prefs: 'Настройки', lang: 'Язык', theme: 'Тема',
     auto: 'Авто', light: 'Светлая', dark: 'Тёмная',
     setup: 'Настроить термометр', setupTitle: 'Страница pvvx: интервал рекламы, единицы, прошивка',
     folderLabel: 'Папка с данными', folderTitle: 'Где лежат history.csv и devices.csv. Нажмите, чтобы выбрать другую папку',
@@ -89,7 +89,7 @@ const D = {
 <p>Этот пункт меню открывает сайт автора программы, которая работает внутри термометра. Там можно, например, поменять, как часто он измеряет. Если всё работает, заходить туда не нужно.</p>`,
   },
   en: {
-    home: 'Home', rooms: 'Rooms', prefs: 'Settings', lang: 'Language', theme: 'Theme',
+    rooms: 'Rooms', prefs: 'Settings', lang: 'Language', theme: 'Theme',
     auto: 'Auto', light: 'Light', dark: 'Dark',
     setup: 'Configure thermometer', setupTitle: 'pvvx page: advertising interval, units, firmware',
     folderLabel: 'Data folder', folderTitle: 'Where history.csv and devices.csv live. Click to choose another folder',
@@ -177,7 +177,7 @@ const D = {
 <p>This menu item opens the website of the developer who created the thermometer’s firmware. There you can, for example, change how often it takes readings. If everything works, you don’t need to change anything there.</p>`,
   },
   fr: {
-    home: 'Maison', rooms: 'Pièces', prefs: 'Réglages', lang: 'Langue', theme: 'Thème',
+    rooms: 'Pièces', prefs: 'Réglages', lang: 'Langue', theme: 'Thème',
     auto: 'Auto', light: 'Clair', dark: 'Sombre',
     setup: 'Configurer le thermomètre', setupTitle: 'Page pvvx : intervalle d’annonce, unités, firmware',
     folderLabel: 'Dossier de données', folderTitle: 'Emplacement de history.csv et devices.csv. Cliquez pour choisir un autre dossier',
@@ -279,7 +279,6 @@ export const pctUnit = lang === 'fr' ? '\u00a0%' : '%';
 /** Fills elements marked data-i18n (text), data-i18n-title, data-i18n-aria, data-i18n-ph. */
 export function translatePage() {
   document.documentElement.lang = lang;
-  document.title = t('home');
   for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
   for (const el of document.querySelectorAll('[data-i18n-title]')) el.title = t(el.dataset.i18nTitle);
   for (const el of document.querySelectorAll('[data-i18n-aria]')) el.setAttribute('aria-label', t(el.dataset.i18nAria));
