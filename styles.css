@@ -53,8 +53,8 @@ a.pill { text-decoration: none; }
 .prefs .row:not([hidden]) ~ .row { border-top: 0.5px solid var(--sep); }
 .prefs .row svg { width: 18px; height: 18px; flex: none; color: var(--hum); }
 .prefs .val { margin-left: auto; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40%; }
-.prefs .chev { color: var(--text-2); font-size: 15px; }
-.prefs a.row .chev, .prefs #help .chev { margin-left: auto; }
+.prefs .chev { color: var(--text-2); font-size: 15px; flex: none; }
+.prefs .chev { margin-left: auto; } .prefs .val + .chev { margin-left: 0; } /* arrows at the right edge; after a value they follow it */
 /* Help dialog */
 dialog.help { width: min(560px, calc(100vw - 32px)); max-height: min(720px, calc(100dvh - 32px)); overflow: auto; }
 .help h3 { margin: 18px 0 6px; font-size: 17px; }
