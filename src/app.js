@@ -2,6 +2,7 @@
 import * as st from './storage.js';
 import * as ble from './ble.js';
 import * as csv from './csv.js';
+import { syncQueue } from './pvvx.js';
 import { series, lowBattery } from './aggregate.js';
 import { sparkline, createDetailChart } from './chart.js';
 import { t, num, lang, LANGS, translatePage, setLang, theme, setTheme, onSystemTheme } from './prefs.js';
@@ -327,12 +328,13 @@ $('sync').onclick = async () => {
     const mine = new Set(state.devices.map((d) => d.device));
     const done = new Set();
     const lastTs = (id) => state.history.filter((r) => r.device === id).map((r) => r.ts).sort().at(-1) ?? null;
-    let queue = [...new Set([...(await ble.permittedDevices()), ...known.values()])];
+    let queue = syncQueue([...(await ble.permittedDevices()), ...known.values()], mine);
     if (!queue.length) {
       status(t('chooseInChrome'));
       queue = [await ble.chooseDevice()];
     }
     for (const dev of queue) {
+      if (done.size === mine.size) break; // all ours synced: don't connect to the rest
       try {
         status(done.size ? t('syncingN', { done: done.size, all: mine.size }) : t('syncing'));
         const res = await ble.syncDevice(dev, (id) => mine.has(id) && !done.has(id), lastTs,

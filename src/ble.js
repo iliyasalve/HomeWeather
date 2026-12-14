@@ -135,8 +135,7 @@ export async function syncDevice(device, isMine, sinceFor, onProgress = () => {}
   let rows = [];
   try {
     // Clock first: reading stops early by disconnecting, so there is no "after" to do it in.
-    await s.send(cmdSetTime(new Date()));
-    await s.next(['time'], 3e3);
+    await s.send(cmdSetTime(new Date())); // no need to wait for the echo (GraphMemo doesn't either)
     // Ask for the whole memory; readNewRecords stops at the first record we already have.
     await s.send(cmdGetMemo(0xffff));
     rows = await readNewRecords(s.next, s.id, sinceTs, onProgress);

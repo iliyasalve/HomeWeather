@@ -97,3 +97,16 @@ export async function readNewRecords(next, device, sinceTs, onProgress = () => {
   }
   return rows;
 }
+
+/**
+ * Order the Bluetooth devices to try during sync. Every connect costs seconds (20 s if out of range),
+ * so: one entry per device, our own (by pvvx name ATC_xxxxxx) first, other pvvx thermometers skipped,
+ * unknown names (e.g. a name cached from stock firmware) last — the caller stops once all of ours are done.
+ */
+export function syncQueue(devices, mine) {
+  const seen = new Set();
+  const uniq = devices.filter((d) => !seen.has(d.id) && seen.add(d.id));
+  const ours = uniq.filter((d) => mine.has(d.name));
+  const unknown = uniq.filter((d) => !mine.has(d.name) && !d.name?.startsWith('ATC_'));
+  return [...ours, ...unknown];
+}

@@ -92,3 +92,14 @@ test('readNewRecords with nothing saved reads to the end marker', async () => {
   const rows = await p.readNewRecords(async () => stream.shift() ?? null, 'ATC_X', null);
   assert.equal(rows.length, 1);
 });
+
+test('syncQueue: own thermometers first, foreign pvvx ones never, duplicates once', () => {
+  const d = (id, name) => ({ id, name });
+  const q = p.syncQueue([
+    d('a', 'LYWSD03MMC'), // stock name: could be a stale name of ours, try last
+    d('b', 'ATC_111111'), // someone else's pvvx thermometer: never connect
+    d('c', 'ATC_A2B0BD'),
+    d('c', 'ATC_A2B0BD'), // same device from getDevices() and from this session
+  ], new Set(['ATC_A2B0BD']));
+  assert.deepEqual(q.map((x) => x.id), ['c', 'a']);
+});
