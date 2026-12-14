@@ -334,6 +334,7 @@ $('sync').onclick = async () => {
     const lastTs = (id) => state.history.filter((r) => r.device === id).map((r) => r.ts).sort().at(-1) ?? null;
     const remembered = JSON.parse(localStorage.getItem('btIds') ?? '{}');
     let queue = syncQueue([...(await ble.permittedDevices()), ...known.values()], mine, remembered);
+    if (DEBUG) steps.push(`queue: ${queue.map((d) => `${d.name}${remembered[d.id] ? '=' + remembered[d.id] : ''}`).join(', ') || 'empty → chooser'}`);
     if (!queue.length) {
       status(t('chooseInChrome'));
       queue = [await ble.chooseDevice()];
