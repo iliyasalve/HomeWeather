@@ -353,7 +353,13 @@ $('sync').onclick = async () => {
         const fresh = csv.newRows(state.history, res.rows);
         await st.appendFile('history.csv', csv.toCsvLines(fresh), csv.HISTORY_HEADER);
         results.push(`${labelOf(res.id)}: +${fresh.length}`);
-      } catch (e) { if (DEBUG) steps.push(`${dev.name ?? dev.id}: ${e.message}`); } // out of range or busy: reported below as not synced
+      } catch (e) {
+        if (e.notPvvx) { // stock firmware: can't give history, don't spend time on it again
+          remembered[dev.id] = 'not-pvvx';
+          localStorage.setItem('btIds', JSON.stringify(remembered));
+        }
+        if (DEBUG) steps.push(`${dev.name ?? dev.id}: ${e.message}`);
+      } // out of range or busy: reported below as not synced
     }
     const missed = state.devices.filter((d) => !done.has(d.device)).map((d) => d.label);
     const tLoad = performance.now();

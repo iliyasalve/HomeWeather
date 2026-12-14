@@ -107,6 +107,6 @@ test('syncQueue: own thermometers first, foreign pvvx ones never, duplicates onc
 test('syncQueue: a device remembered by its Chrome id counts as ours even under a stale name', () => {
   const d = (id, name) => ({ id, name });
   const q = p.syncQueue([d('k', 'LYWSD03MMC'), d('w', 'LYWSD03MMC'), d('x', 'LYWSD03MMC')],
-    new Set(['ATC_A2B0BD']), { w: 'ATC_A2B0BD', x: 'ATC_999999' });
-  assert.deepEqual(q.map((x) => x.id), ['w', 'k']); // x is known to be someone else's
+    new Set(['ATC_A2B0BD']), { w: 'ATC_A2B0BD', x: 'ATC_999999', k: 'not-pvvx' });
+  assert.deepEqual(q.map((x) => x.id), ['w']); // x is someone else's, k has stock firmware
 });

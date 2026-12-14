@@ -77,7 +77,7 @@ async function open(device) {
     await send(cmdGetConfig());
     cfg = await next(['config'], 5e3);
   }
-  if (!cfg) { close(); throw new Error(t('errConfig')); }
+  if (!cfg) { close(); throw Object.assign(new Error(t('errConfig')), { notPvvx: true }); }
   await send(cmdGetMac());
   const m = await next(['mac'], 5e3);
   if (!m) { close(); throw new Error(t('errMac')); }
