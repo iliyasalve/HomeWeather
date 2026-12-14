@@ -21,11 +21,11 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--hum); outli
 
 .app { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px;
   display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 28px; align-items: start; }
-header { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+header { grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: .01em; }
 .sub { margin: 2px 0 0; color: var(--text-2); font-size: 15px; min-height: 20px; }
 .sub.bad { color: var(--warn); }
-.actions { display: flex; gap: 8px; }
+.actions { display: flex; gap: 8px; margin-top: 4px; }
 .pill { background: var(--card); padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--hum); }
 .pill.primary { background: var(--hum); color: #fff; }
 a.pill { text-decoration: none; }
