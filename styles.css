@@ -84,9 +84,14 @@ dialog.help { width: min(560px, calc(100vw - 32px)); max-height: min(720px, calc
   color: var(--text-2); font-size: 15px; min-height: 150px; }
 
 /* Empty / onboarding */
-.empty { grid-column: 1 / -1; background: var(--card); border-radius: 24px; padding: 28px; max-width: 560px; }
-.empty h2 { margin: 0 0 6px; font-size: 22px; }
-.empty p { margin: 0 0 16px; color: var(--text-2); font-size: 15px; max-width: 60ch; }
+/* Empty states like Apple's "content unavailable": centered, a big quiet symbol, title, one line, one button. */
+.empty { grid-column: 1 / -1; align-self: center; justify-self: center; display: flex; flex-direction: column; align-items: center;
+  text-align: center; max-width: 420px; padding: 32px 16px; min-height: 60dvh; justify-content: center; }
+.empty svg { width: 64px; height: 64px; color: var(--text-2); opacity: .6; margin-bottom: 14px;
+  fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.empty h2 { margin: 0 0 6px; font-size: 22px; font-weight: 700; }
+.empty p { margin: 0 0 20px; color: var(--text-2); font-size: 15px; line-height: 1.4; }
+@media (min-width: 761px) and (min-height: 560px) { .empty { min-height: 0; } }
 
 /* Detail */
 .detail { background: var(--card); border-radius: 24px; padding: 18px 18px 14px; position: sticky; top: 16px; }
