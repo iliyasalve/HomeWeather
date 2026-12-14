@@ -256,6 +256,7 @@ $('about').onclick = () => {
   $('help-title').textContent = t('about');
   $('help-body').innerHTML = t('aboutHtml', { v: VERSION }); // our own text from prefs.js
   $('help-dlg').showModal();
+  $('help-dlg').focus(); // Chrome ignores autofocus on <dialog> and would ring the first link
   $('help-dlg').scrollTop = 0;
 };
 $('help').onclick = () => {
@@ -263,6 +264,7 @@ $('help').onclick = () => {
   $('prefs').hidePopover();
   $('help-body').innerHTML = t('helpHtml'); // our own text from prefs.js, not user data
   $('help-dlg').showModal();
+  $('help-dlg').focus(); // Chrome ignores autofocus on <dialog> and would ring the first link
   $('help-dlg').scrollTop = 0; // focus on «Done» would scroll to the end
 };
 $('help-close').onclick = () => $('help-dlg').close();
