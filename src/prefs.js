@@ -77,8 +77,15 @@ const D = {
 <h3>Дальше</h3>
 <p>Примерно раз в неделю открывайте страницу и нажимайте «Синхронизировать». Память у термометра небольшая: если долго не забирать данные, самые старые пропадут.</p>
 <p>После перезапуска Chrome страница может попросить «Разрешить доступ» к папке — просто нажмите эту кнопку.</p>
-<h3>На iPhone</h3>
-<p>На телефоне можно только смотреть графики. Нажмите «Открыть файлы», найдите папку с данными в iCloud Drive и отметьте оба файла: history.csv и devices.csv.</p>
+<h3>Компьютеры и телефоны</h3>
+<ul>
+<li><b>Mac, Windows 10/11, Chromebook</b> — всё работает в Chrome или Edge: синхронизация и графики.</li>
+<li><b>Linux</b> — в Chrome Bluetooth для сайтов пока экспериментальный. Включите ещё один флаг так же, как в пункте 1 выше: <button type="button" class="copy" data-copy="chrome://flags/#enable-experimental-web-platform-features">Скопировать адрес</button>. Работает не на всех компьютерах.</li>
+<li><b>Android</b> — в Chrome работает синхронизация, но выбрать папку нельзя: данные хранятся внутри браузера. В меню настроек есть «Сохранить файлы» (скачать history.csv и devices.csv) и «Добавить из файлов» (взять записи с другого устройства, уже сохранённое не пропадёт).</li>
+<li><b>iPhone и iPad</b> — только графики: Apple не даёт сайтам Bluetooth. Нажмите «Открыть файлы», найдите папку с данными и отметьте оба файла: history.csv и devices.csv.</li>
+<li><b>Firefox и Safari</b> на любом компьютере — только графики.</li>
+</ul>
+<p>Чтобы видеть данные на телефоне, храните папку в облаке, которое есть и там: iCloud Drive (Mac, iPhone, Windows), OneDrive, Google Диск или Dropbox.</p>
 <h3>Как читать график</h3>
 <ul>
 <li>Вверху выберите, что смотреть — температуру или влажность — и за какой срок.</li>
@@ -165,8 +172,15 @@ const D = {
 <h3>After that</h3>
 <p>About once a week, open the page and press “Sync”. The thermometer’s memory is small: if you leave it too long, the oldest readings are lost.</p>
 <p>After Chrome restarts, the page may ask you to “Allow access” to the folder — just press that button.</p>
-<h3>On iPhone</h3>
-<p>On the phone you can only look at the charts. Press “Open files”, find the data folder in iCloud Drive and select both files: history.csv and devices.csv.</p>
+<h3>Computers and phones</h3>
+<ul>
+<li><b>Mac, Windows 10/11, Chromebook</b> — everything works in Chrome or Edge: sync and charts.</li>
+<li><b>Linux</b> — Bluetooth for websites is still experimental in Chrome. Turn on one more flag, the same way as in step 1 above: <button type="button" class="copy" data-copy="chrome://flags/#enable-experimental-web-platform-features">Copy address</button>. It doesn’t work on every computer.</li>
+<li><b>Android</b> — sync works in Chrome, but you can’t choose a folder: the data stays inside the browser. The settings menu has “Save files” (download history.csv and devices.csv) and “Add from files” (bring in records from another device; nothing already saved is lost).</li>
+<li><b>iPhone and iPad</b> — charts only: Apple doesn’t give websites Bluetooth. Press “Open files”, find the data folder and select both files: history.csv and devices.csv.</li>
+<li><b>Firefox and Safari</b> on any computer — charts only.</li>
+</ul>
+<p>To see the data on your phone, keep the folder in a cloud drive that the phone has too: iCloud Drive (Mac, iPhone, Windows), OneDrive, Google Drive or Dropbox.</p>
 <h3>Reading the chart</h3>
 <ul>
 <li>At the top, choose what to see — temperature or humidity — and for how long.</li>
@@ -253,8 +267,15 @@ const D = {
 <h3>Ensuite</h3>
 <p>Environ une fois par semaine, ouvrez la page et appuyez sur « Synchroniser ». La mémoire du thermomètre est petite : si vous attendez trop, les mesures les plus anciennes sont perdues.</p>
 <p>Après un redémarrage de Chrome, la page peut demander « Autoriser l’accès » au dossier — appuyez simplement sur ce bouton.</p>
-<h3>Sur iPhone</h3>
-<p>Sur le téléphone, on peut seulement consulter les graphiques. Appuyez sur « Ouvrir les fichiers », trouvez le dossier de données dans iCloud Drive et sélectionnez les deux fichiers : history.csv et devices.csv.</p>
+<h3>Ordinateurs et téléphones</h3>
+<ul>
+<li><b>Mac, Windows 10/11, Chromebook</b> — tout fonctionne dans Chrome ou Edge : synchronisation et graphiques.</li>
+<li><b>Linux</b> — dans Chrome, le Bluetooth pour les sites est encore expérimental. Activez un indicateur de plus, comme à l’étape 1 ci-dessus : <button type="button" class="copy" data-copy="chrome://flags/#enable-experimental-web-platform-features">Copier l’adresse</button>. Ça ne marche pas sur tous les ordinateurs.</li>
+<li><b>Android</b> — la synchronisation marche dans Chrome, mais on ne peut pas choisir de dossier : les données restent dans le navigateur. Le menu des réglages propose « Enregistrer les fichiers » (télécharger history.csv et devices.csv) et « Ajouter depuis des fichiers » (récupérer les mesures d’un autre appareil ; rien n’est perdu).</li>
+<li><b>iPhone et iPad</b> — graphiques seulement : Apple ne donne pas le Bluetooth aux sites. Appuyez sur « Ouvrir les fichiers », trouvez le dossier de données et sélectionnez les deux fichiers : history.csv et devices.csv.</li>
+<li><b>Firefox et Safari</b> sur n’importe quel ordinateur — graphiques seulement.</li>
+</ul>
+<p>Pour voir les données sur le téléphone, gardez le dossier dans un cloud présent aussi sur le téléphone : iCloud Drive (Mac, iPhone, Windows), OneDrive, Google Drive ou Dropbox.</p>
 <h3>Lire le graphique</h3>
 <ul>
 <li>En haut, choisissez quoi afficher — température ou humidité — et sur quelle durée.</li>

@@ -2,8 +2,27 @@
 
 A web page that shows the temperature and humidity history of Xiaomi LYWSD03MMC thermometers running the [pvvx](https://github.com/pvvx/ATC_MiThermometer) firmware. The data lives in CSV files in a folder you choose. No server, no database, no accounts.
 
-- **Chrome on a computer** connects to the thermometers over Web Bluetooth, downloads their history and appends it to the folder.
-- **Safari on iPhone and other browsers** only show charts from CSV files opened by hand.
+- **Chrome or Edge on a computer** connects to the thermometers over Web Bluetooth, downloads their history and appends it to the folder.
+- **Chrome on Android** syncs too, but keeps the CSV files inside the browser (files go in and out through the menu).
+- **Safari on iPhone and other browsers without Bluetooth** only show charts from CSV files opened by hand.
+
+## Where it works
+
+Sync needs two browser features: Web Bluetooth and folder access (File System Access API). Without folder access the page keeps the files in IndexedDB; without Bluetooth it only shows charts.
+
+| System | Browser | Sync | Charts | Tested |
+|---|---|---|---|---|
+| macOS | Chrome, Edge | ✅ to a folder | ✅ | ✅ on a Mac |
+| iOS, iPadOS | any | ❌ Apple gives websites no Bluetooth | ✅ from files | ✅ on an iPhone |
+| Windows 10/11 | Chrome, Edge | ✅ to a folder | ✅ | ❌ |
+| ChromeOS | Chrome | ✅ to a folder | ✅ | ❌ |
+| Linux | Chrome | ⚠️ only with the `#enable-experimental-web-platform-features` flag, needs BlueZ ≥ 5.41 | ✅ | ❌ |
+| Android 6+ | Chrome, Samsung Internet | ✅ inside the browser; files via “Save files” and “Add from files” | ✅ | ❌, only simulated in Chrome on a Mac |
+| any | Firefox, Safari | ❌ no Web Bluetooth | ✅ from files | ✅ (Safari) |
+
+Support is based on [caniuse: Web Bluetooth](https://caniuse.com/web-bluetooth), [caniuse: File System Access](https://caniuse.com/native-filesystem-api) and the [Web Bluetooth implementation status](https://github.com/WebBluetoothCG/web-bluetooth/blob/main/implementation-status.md). The `#enable-web-bluetooth-new-permissions-backend` flag (sync without the chooser) exists in Chrome on every system.
+
+To see the data on a phone, keep the folder in a synced cloud drive: iCloud Drive (Mac, iPhone, Windows), OneDrive, Google Drive, Dropbox.
 
 The page is in English, French or Russian, with an auto, light or dark theme. The user guide opens from the settings menu, “How to use”.
 
@@ -64,8 +83,8 @@ ATC_A2B0BD,2026-12-12T18:17:04Z,23.15,50.97,2816
 | `src/prefs.js` | EN/FR/RU dictionaries, `t()`, number format, language and theme choice. |
 | `src/chart.js` | Card sparklines (SVG) and the main chart (ECharts): drag to zoom, smooth switching. |
 | `src/aggregate.js` | Period window, averaging into buckets, gaps in the data, low battery. |
-| `src/csv.js` | Reading and writing CSV, dropping duplicates. |
-| `src/storage.js` | Folder via the File System Access API, its handle kept in IndexedDB. Fallback: picking files. |
+| `src/csv.js` | Reading and writing CSV, dropping duplicates, merging imported files (`mergeFiles`). |
+| `src/storage.js` | Folder via the File System Access API, its handle kept in IndexedDB. Without folder access (Android) the CSV files themselves live in IndexedDB and leave as downloads. Without Bluetooth: picking files only. |
 | `src/ble.js` | Web Bluetooth: choosing a thermometer, live readings, downloading history. |
 | `src/pvvx.js` | pvvx protocol: commands and reply parsing. Service `0x1F10`, characteristic `0x1F1F`. |
 | `tests/` | Tests for `aggregate`, `csv`, `pvvx`. |
