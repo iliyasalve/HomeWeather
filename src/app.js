@@ -5,7 +5,7 @@ import * as csv from './csv.js';
 import { syncQueue } from './pvvx.js';
 import { series, lowBattery } from './aggregate.js';
 import { sparkline, createDetailChart } from './chart.js';
-import { t, num, lang, LANGS, translatePage, setLang, theme, setTheme, onSystemTheme } from './prefs.js';
+import { t, num, pctUnit, lang, LANGS, translatePage, setLang, theme, setTheme, onSystemTheme } from './prefs.js';
 
 const $ = (id) => document.getElementById(id);
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -16,7 +16,7 @@ const isoNow = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 // Chrome on a computer can talk Bluetooth and write the folder; anything else only views CSV files.
 const FULL = !!navigator.bluetooth && st.canUseFolder();
 const DEBUG = new URLSearchParams(location.search).has('debug');
-const UNIT = { tempC: '°', humidity: ' %' };
+const UNIT = { tempC: '°', humidity: pctUnit };
 
 let picked = { history: '', devices: '' }; // view-only mode: the CSV files opened so far
 const state = {
@@ -99,7 +99,7 @@ $('folder').onclick = chooseFolder;
 // ---------- render ----------
 const labelOf = (id) => state.devices.find((d) => d.device === id)?.label ?? id;
 const roomColor = (id) => css(`--c${(state.devices.findIndex((d) => d.device === id) % 5) + 1}`);
-const valueText = (row, metric) => (!row ? '—' : metric === 'tempC' ? fmt(row.tempC) + '°' : Math.round(row.humidity) + ' %');
+const valueText = (row, metric) => (!row ? '—' : metric === 'tempC' ? fmt(row.tempC) + '°' : Math.round(row.humidity) + pctUnit);
 
 function render() {
   dataStatus();
@@ -131,7 +131,7 @@ function renderRooms() {
     return `<button class="room" type="button" data-dev="${esc(d.device)}" aria-current="${state.chosen.includes(d.device)}">
       <span class="name" title="${esc(d.label)}">${esc(d.label)}</span>
       <span class="t">${valueText(l, 'tempC')}</span>
-      <span class="h">${l ? DROP + ' ' + Math.round(l.humidity) + ' %' : '&nbsp;'}</span>
+      <span class="h">${l ? DROP + ' ' + Math.round(l.humidity) + pctUnit : '&nbsp;'}</span>
       <span class="meta${low ? ' warn' : ''}">${meta}</span>
       <svg viewBox="0 0 100 36" preserveAspectRatio="none" data-spark="${esc(d.device)}" aria-hidden="true"></svg>
     </button>`;
@@ -146,7 +146,7 @@ $('reset').onclick = () => detail.reset();
 
 function renderDetail() {
   const { metric, period, chosen } = state;
-  const multi = chosen.length > 1, d = metric === 'tempC' ? 1 : 0, u = UNIT[metric].trim();
+  const multi = chosen.length > 1, d = metric === 'tempC' ? 1 : 0, u = UNIT[metric];
   $('d-name').textContent = multi ? t('compare') : labelOf(chosen[0]);
 
   const chip = (x, attr) => {
@@ -176,7 +176,7 @@ function renderDetail() {
     label: labelOf(id),
     color: multi ? roomColor(id) : css(metric === 'tempC' ? '--temp' : '--hum'),
     data: data.map((p) => [p[0], p[1]]),
-  })), { unit: metric === 'tempC' ? '°' : '%', decimals: d, area: !multi });
+  })), { unit: UNIT[metric], decimals: d, area: !multi });
 }
 
 // ---------- interactions ----------
@@ -314,7 +314,7 @@ function startAdd() {
 }
 function showLive(l) {
   $('add-t').textContent = fmt(l.tempC) + '°';
-  $('add-h').innerHTML = DROP + ' ' + fmt(l.humidity, 0) + ' %';
+  $('add-h').innerHTML = DROP + ' ' + fmt(l.humidity, 0) + pctUnit;
 }
 $('add-refresh').onclick = async () => {
   $('add-refresh').disabled = true;
